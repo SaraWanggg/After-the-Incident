@@ -1,5 +1,5 @@
 // Navigation, event handling, import/export, and initialization.
-function render() { let route = location.hash.slice(1) || '/'; $('#app').innerHTML = route === '/explore' ? explore() : route === '/compare' ? compare() : route === '/about' ? about() : route === '/entities' ? entitiesPage() : route.startsWith('/cases/') ? detail(byId[decodeURIComponent(route.split('/')[2])]) : home(); document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + route)); updateBar(); }
+function render() { let route = location.hash.slice(1) || '/'; $('#app').innerHTML = route === '/explore' ? explore() : route === '/compare' ? compare() : route === '/about' ? about() : route === '/entities' ? entitiesPage() : route === '/add' ? newCasePage() : route.startsWith('/cases/') ? (sharedNotice.startsWith('Published ') ? '<p class="notice">'+esc(sharedNotice)+'</p>' : '')+detail(byId[decodeURIComponent(route.split('/')[2])]) : home(); document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + route)); updateBar(); }
 function refreshResults() { let el = $('#results'); if (el)
     el.innerHTML = resultContent(); updateBar(); }
 function exportCsv() { const cs = [...selected].map(id => byId[id]).filter(Boolean), lines = [['Case ID', 'Case title', ...KEYS, ...ENTITY_KEYS, 'Organizational response', 'Primary source', 'Additional sources'], ...cs.map(c => [c.id, c.title, ...KEYS.map(k => k === 'Geography' ? geoDisplay(c) : show(c, k)), ...ENTITY_KEYS.map(k => entityText(c, k)), c.response, c.primary, c.additional])]; const csv = lines.map(a => a.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n'); const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })), a = document.createElement('a'); a.href = url; a.download = 'after-the-incident-comparison.csv'; a.click(); URL.revokeObjectURL(url); }
@@ -127,7 +127,7 @@ else if (a === 'export')
 else if (a === 'reset-data') {
     localStorage.removeItem('pai-data');
     location.reload();
-} });
+} else { handleNewCaseAction(a); } });
 document.addEventListener('input', e => { const t = e.target; if (t.id === 'query') {
     query = t.value;
     page = 1;
@@ -208,12 +208,12 @@ else if (t.id === 'importfile' && t.files[0]) {
         let f = t.files[0], s = await f.text(), rows = f.name.endsWith('.json') ? JSON.parse(s) : csvRecords(s);
         if (!Array.isArray(rows))
             throw Error('The JSON file must contain an array of case records.');
-        let valid = rows.filter(c => c.id && c.title && ['Changed', 'No Meaningful Change'].includes(c.status)), all = new Map(data.map(c => [c.id, c]));
-        valid.forEach(c => { const old = all.get(c.id); if (!c.entities && old && old.org === c.org && old.population === c.population)
-            c.entities = old.entities; all.set(c.id, c); });
-        install([...all.values()]);
-        localStorage.setItem('pai-data', JSON.stringify(data));
-        $('#importreport').textContent = valid.length + ' records imported; ' + (rows.length - valid.length) + ' skipped because a case ID, title or valid change status is missing. ' + data.filter(c => KEYS.some(k => !vals(c, k).length)).length + ' records have missing tag values.';
+        const sharedIds=new Set(sharedRows.map(c=>c.id));
+        let valid = rows.filter(c => c.id && c.title && ['Changed', 'No Meaningful Change'].includes(c.status) && !sharedIds.has(c.id)), all = new Map(localRows.map(c => [c.id, c]));
+        valid.forEach(c => { const old = all.get(c.id); if (!c.entities && old && old.org === c.org && old.population === c.population) c.entities = old.entities; all.set(c.id, c); });
+        localRows=[...all.values()];applySharedRows(sharedRows);
+        localStorage.setItem('pai-data', JSON.stringify(localRows));
+        $('#importreport').textContent = valid.length + ' records imported locally; ' + (rows.length - valid.length) + ' skipped because a required field is missing or the ID already belongs to the shared database. Local imports are not published.';
         updateBar();
     }
     catch (err) {
@@ -225,11 +225,14 @@ async function initialize() {
     try {
         // Standalone build embeds the same JSON; the source edition loads data/cases.json.
         const embedded = document.getElementById('case-snapshot');
-        const rows = embedded ? JSON.parse(embedded.textContent) : await fetch('data/cases.json').then(r => { if (!r.ok)
+        let rows = embedded ? JSON.parse(embedded.textContent) : await fetch('data/cases.json',{cache:'no-store'}).then(r => { if (!r.ok)
             throw Error('Unable to read cases.json'); return r.json(); });
-        originalById = Object.fromEntries(rows.map(c => [c.id, c]));
+        if(!embedded && location.protocol==='https:' && !['localhost','127.0.0.1'].includes(location.hostname)){
+            try{rows=await readSharedDatabase();sharedNotice='Loaded the latest shared database from GitHub.';}catch{sharedNotice='Showing the deployed snapshot; refresh the shared database to try again.';}
+        }
         const stored = localStorage.getItem('pai-data');
-        install(stored ? JSON.parse(stored) : rows);
+        try{localRows=stored?JSON.parse(stored):[];if(!Array.isArray(localRows))localRows=[];}catch{localRows=[];}
+        applySharedRows(rows);
         render();
     }
     catch (err) {

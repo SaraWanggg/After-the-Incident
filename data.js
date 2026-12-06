@@ -74,7 +74,7 @@ function taxonomyValues(c, key, fallback) {
     const reviewed = originalById[c.id];
     // Use the reviewed snapshot if the original case is unchanged, including
     // when the browser still has cached legacy tags from an earlier version.
-    if (reviewed && reviewed.domain === c.domain && reviewed.tech === c.tech && reviewed.problem === c.problem && reviewed.tags?.[key]?.length) return reviewed.tags[key];
+    if (reviewed && reviewed.domain === c.domain && reviewed.tech === c.tech && reviewed.problem === c.problem && Array.isArray(reviewed.tags?.[key])) return reviewed.tags[key];
     const normalize = key === 'AI Application' ? value => canonicalApplication(value, c) : canonicalSector;
     const previous = Array.isArray(c.tags?.[key]) ? c.tags[key] : [];
     const normalized = [...new Set(previous.map(normalize).filter(Boolean))];

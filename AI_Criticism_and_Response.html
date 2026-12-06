@@ -964,6 +964,22 @@ td.diff {
 
 }
 
+/* Add new case: source, review, and shared publishing. */
+.draft-panel {margin:18px 0;}
+.draft-panel .actions {margin:12px 0;}
+.draft-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;}
+.draft-field {display:flex;flex-direction:column;gap:5px;margin:10px 0;font-size:14px;font-weight:600;}
+.draft-field input,.draft-field textarea,.draft-field select {width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);padding:10px 12px;font:inherit;font-weight:400;}
+.draft-field textarea {resize:vertical;line-height:1.5;}
+.draft-tags {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0;}
+.draft-tag-group {min-width:0;border:1px solid var(--line);border-radius:8px;padding:10px;}
+.draft-tag-group legend {font-weight:700;font-size:14px;padding:0 5px;}
+.draft-tag-options {display:flex;flex-wrap:wrap;gap:6px 14px;max-height:240px;overflow:auto;}
+.draft-tag-options label {display:flex;align-items:flex-start;gap:4px;font-size:13px;line-height:1.4;}
+.draft-confirm {display:flex;gap:9px;align-items:flex-start;font-size:14px;margin:16px 0;}
+.draft-error {color:#9b2c2c;font-weight:650;}
+@media(max-width:650px){.draft-grid,.draft-tags{grid-template-columns:1fr}.draft-panel{padding:15px}.topbar nav{gap:3px}}
+
 </style>
   </head>
   <body>
@@ -977,6 +993,7 @@ td.diff {
         <a href="#/explore">Explore cases</a>
         <a href="#/compare">Compare cases <span id="navcount" class="count">0</span></a>
         <a href="#/entities">Entities</a>
+        <a href="#/add">Add new case</a>
         <a href="#/about">Methodology</a>
       </nav>
     </header>
@@ -1062,7 +1079,7 @@ function taxonomyValues(c, key, fallback) {
     const reviewed = originalById[c.id];
     // Use the reviewed snapshot if the original case is unchanged, including
     // when the browser still has cached legacy tags from an earlier version.
-    if (reviewed && reviewed.domain === c.domain && reviewed.tech === c.tech && reviewed.problem === c.problem && reviewed.tags?.[key]?.length) return reviewed.tags[key];
+    if (reviewed && reviewed.domain === c.domain && reviewed.tech === c.tech && reviewed.problem === c.problem && Array.isArray(reviewed.tags?.[key])) return reviewed.tags[key];
     const normalize = key === 'AI Application' ? value => canonicalApplication(value, c) : canonicalSector;
     const previous = Array.isArray(c.tags?.[key]) ? c.tags[key] : [];
     const normalized = [...new Set(previous.map(normalize).filter(Boolean))];
@@ -1287,10 +1304,187 @@ function compareTable(cs) { if (cs.length < 2)
     return '<div class="empty"><h3>Choose at least two cases</h3>Select two or more cases to compare them here. <a href="#/explore">Explore cases</a></div>'; return '<div class="tablewrap"><table><thead><tr><th>Attribute</th>' + cs.map(c => '<th><div class="row"><span class="caseid">' + esc(c.id) + '</span><button class="textbtn" data-action="remove" data-id="' + esc(c.id) + '" aria-label="Remove ' + esc(c.id) + '">Remove</button></div><a href="#/cases/' + esc(c.id) + '">' + esc(c.title) + '</a></th>').join('') + '</tr></thead><tbody>' + KEYS.map(k => { let shared = matchValues(cs[0], k).some(v => cs.every(c => matchValues(c, k).includes(v))); return '<tr><td>' + esc(k) + '</td>' + cs.map(c => '<td class="' + (shared ? 'same' : 'diff') + '">' + (k === 'Change Status' ? status(c) : esc(k === 'Geography' ? geoDisplay(c) : show(c, k))) + '</td>').join('') + '</tr>'; }).join('') + ENTITY_KEYS.map(k => '<tr><td>' + esc(k) + '</td>' + cs.map(c => '<td>' + esc(entityText(c, k)) + '</td>').join('') + '</tr>').join('') + [['Original problem', 'problem'], ['Organizational response', 'response'], ['Documented change', 'changed'], ['Limitations', 'limitations']].map(([k, field]) => '<tr><td>' + k + '</td>' + cs.map(c => '<td><details><summary>Read case details</summary><p class="detailtext">' + esc(c[field] || 'Not recorded') + '</p></details></td>').join('') + '</tr>').join('') + '<tr><td>Sources</td>' + cs.map(c => '<td class="sources">' + links(c) + '</td>').join('') + '</tr></tbody></table></div><p class="small muted">Green means all selected cases share at least one value in that field. Amber means values differ or are missing. Geography follows the matching method you selected.</p>'; }
 function compare() { const cs = [...selected].map(id => byId[id]).filter(Boolean); if (!cs.some(c => c.id === anchor))
     anchor = cs[0]?.id || ''; return '<div class="pagehead"><div><h1>Compare cases</h1><p class="sub">See how organizations responded in the cases you selected, or find similar cases to add.</p></div><button data-action="export" ' + (cs.length < 2 ? 'disabled' : '') + '>Export CSV</button></div><div class="panel"><div class="row"><h2 style="margin:0">Selected cases (' + cs.length + ')</h2><a class="buttonlink" href="#/explore">Add more cases</a></div><div class="selectorlist section">' + (cs.length ? cs.map(c => '<div class="selectedchip"><span class="caseid">' + esc(c.id) + '</span><a href="#/cases/' + esc(c.id) + '">' + esc(c.title) + '</a><button data-action="remove" data-id="' + esc(c.id) + '" aria-label="Remove ' + esc(c.id) + '">×</button></div>').join('') : '<p class="muted">No cases selected yet. Browse cases to start a comparison.</p>') + '</div></div><div class="panel section"><div class="row"><h2 style="margin:0">Find matching cases</h2><button class="textbtn" data-action="clear-compare-filters">Clear criteria</button></div><p class="sub small">Choose the criteria that matter to your comparison. For each one, set a value or match it to a reference case. Results must meet every selected criterion. You can match geography by country or global scope, or by region.</p><div class="matching">' + criterionControls() + '</div><div class="section row"><div style="flex:1"><label for="anchor" class="small"><b>Reference case</b></label><select id="anchor"><option value="">Select a reference case</option>' + cs.map(c => '<option value="' + esc(c.id) + '" ' + (anchor === c.id ? 'selected' : '') + '>' + esc(c.id + ' — ' + c.title) + '</option>').join('') + '</select></div><button class="primary" data-action="find" ' + (!Object.keys(criteria).length ? 'disabled' : '') + '>Find matches</button></div>' + candidates() + '</div><div class="section"><h2>Side-by-side comparison</h2>' + compareTable(cs) + '</div>'; }
-function about(){return '<div class="method"><p class="eyebrow">About the project</p><h1>Methodology</h1><p class="sub">After the Incident tracks criticism of AI systems and how organizations responded.</p><div class="panel"><h2>Purpose and case selection</h2><p>The cases come from the project’s research database, formerly called Positive AI. They were selected for research and do not represent all AI incidents.</p><p><a href="https://docs.google.com/spreadsheets/d/1lpue5em9y9fUGMzESc-wPwEUM7iKkqyiYGKxdvIH6FU/edit" target="_blank" rel="noopener">Open the source database</a></p></div><div class="panel"><h2>Outcome definitions</h2><p><b>Changed:</b> The source database records an organizational change, such as a change to the technology, product, policy or governance.</p><p><b>No Meaningful Change:</b> The source database does not record a meaningful change. This does not mean the organization took no action.</p></div><div class="panel"><h2>How cases are tagged</h2><p>The filters and comparison table use nine fields, including Criticism Channel and AI Application. Application describes what a system does, not how it is built. The case records retain the detailed technology and describe who raised concerns.</p><p>We reviewed the industry and application labels across the existing cases. Law, Governance &amp; Public Safety combines law enforcement and governance. Media, Social Platforms &amp; Advertising combines overlapping media and advertising labels. Predictive policing, gunshot detection and criminal risk assessment all fall under Public safety &amp; justice. Risk scoring for benefits, hiring, healthcare or similar decisions falls under Eligibility, screening &amp; assessment.</p><p>There are 12 industry categories and seven application categories. They are broad enough for comparison while the individual case records retain the specific use.</p><p>Geography records a country, global scope, or both. Regions are assigned from named countries. A case tagged only as Global has no region; a case with both a country and Global keeps both tags.</p><p>Tags are provisional. The industry and application labels for the existing cases were reviewed against their recorded descriptions; other tags use wording rules and reviewed overrides. Imports with older overlapping labels are normalized to the broader categories. Eighteen records that lacked a Criticized Theme tag were reviewed against their original narratives. The categories used include Accuracy &amp; Reliability, Transparency &amp; Accountability, User Autonomy, and Information Quality. Consent falls under Privacy. Missing values appear as Not coded.</p><p>The year tag uses the year of criticism when available; otherwise, it uses the first year in the record. Check these dates before publication. The tags still need a full independent review.</p><div class="tags">'+KEYS.map(k=>'<span class="tag">'+esc(k)+'</span>').join('')+'</div></div><div class="panel"><h2>Entity labels and sorting</h2><p>We use the case records to identify AI deployers and affected groups. Merely being named in the case does not make a regulator, critic, court or technology supplier a deployer. Affected parties include people or groups who may have experienced harm; the labels do not establish legal responsibility. Cases without a recorded entity label show Not coded. Each case counts once per label.</p><p>Historical Twitter and X names are retained as recorded. If a case has several entity labels, sorting uses the first one alphabetically. Missing years and labels appear last.</p><p>Two IDs (DAI-021 and DAI-024) identify different cases in the supplied workbook and earlier website snapshot. This edition keeps the existing website cases until those IDs are reconciled.</p></div><div class="panel"><h2>Matching and limitations</h2><p>A result must meet every selected criterion. For fields with several values, one shared value is enough to match the reference case. You can also choose a value directly. For years, you can allow a range around the target year.</p><p>Geography matches either country or global scope, or a recorded region. Cases tagged only as Global cannot match by region. Missing values do not count as matches.</p><p>A match shows that cases share characteristics. It does not establish cause and effect. Read each case’s sources, response and limitations before drawing conclusions.</p></div><div class="panel"><h2>Import case records</h2><p>Upload case records as a JSON array or a CSV exported from either source worksheet. Records with the same case ID replace the existing records in your browser. For CSV files, the Pathway field determines the change status. CSV files can optionally include AI Deployers and Affected Parties columns with labels separated by semicolons. JSON records may include an entities object with deployers and affected arrays. New records without entity labels are marked Not coded. The entity index updates when you import. Your changes are saved in this browser only; the source spreadsheets stay unchanged.</p><input type="file" accept=".json,.csv" id="importfile"><p id="importreport" class="small muted"></p><button data-action="reset-data">Restore original case data</button></div></div>'}
+function about(){return '<div class="method"><p class="eyebrow">About the project</p><h1>Methodology</h1><p class="sub">After the Incident tracks criticism of AI systems and how organizations responded.</p><div class="panel"><h2>Purpose and case selection</h2><p>The cases come from the project’s research database, formerly called Positive AI. They were selected for research and do not represent all AI incidents.</p><p><a href="https://docs.google.com/spreadsheets/d/1lpue5em9y9fUGMzESc-wPwEUM7iKkqyiYGKxdvIH6FU/edit" target="_blank" rel="noopener">Open the source database</a></p></div><div class="panel"><h2>Outcome definitions</h2><p><b>Changed:</b> The source database records an organizational change, such as a change to the technology, product, policy or governance.</p><p><b>No Meaningful Change:</b> The source database does not record a meaningful change. This does not mean the organization took no action.</p></div><div class="panel"><h2>How cases are tagged</h2><p>The filters and comparison table use nine fields, including Criticism Channel and AI Application. Application describes what a system does, not how it is built. The case records retain the detailed technology and describe who raised concerns.</p><p>We reviewed the industry and application labels across the existing cases. Law, Governance &amp; Public Safety combines law enforcement and governance. Media, Social Platforms &amp; Advertising combines overlapping media and advertising labels. Predictive policing, gunshot detection and criminal risk assessment all fall under Public safety &amp; justice. Risk scoring for benefits, hiring, healthcare or similar decisions falls under Eligibility, screening &amp; assessment.</p><p>There are 12 industry categories and seven application categories. They are broad enough for comparison while the individual case records retain the specific use.</p><p>Geography records a country, global scope, or both. Regions are assigned from named countries. A case tagged only as Global has no region; a case with both a country and Global keeps both tags.</p><p>Tags are provisional. The industry and application labels for the existing cases were reviewed against their recorded descriptions; other tags use wording rules and reviewed overrides. Imports with older overlapping labels are normalized to the broader categories. Eighteen records that lacked a Criticized Theme tag were reviewed against their original narratives. The categories used include Accuracy &amp; Reliability, Transparency &amp; Accountability, User Autonomy, and Information Quality. Consent falls under Privacy. Missing values appear as Not coded.</p><p>The year tag uses the year of criticism when available; otherwise, it uses the first year in the record. Check these dates before publication. The tags still need a full independent review.</p><div class="tags">'+KEYS.map(k=>'<span class="tag">'+esc(k)+'</span>').join('')+'</div></div><div class="panel"><h2>Entity labels and sorting</h2><p>We use the case records to identify AI deployers and affected groups. Merely being named in the case does not make a regulator, critic, court or technology supplier a deployer. Affected parties include people or groups who may have experienced harm; the labels do not establish legal responsibility. Cases without a recorded entity label show Not coded. Each case counts once per label.</p><p>Historical Twitter and X names are retained as recorded. If a case has several entity labels, sorting uses the first one alphabetically. Missing years and labels appear last.</p><p>Two IDs (DAI-021 and DAI-024) identify different cases in the supplied workbook and earlier website snapshot. This edition keeps the existing website cases until those IDs are reconciled.</p></div><div class="panel"><h2>Matching and limitations</h2><p>A result must meet every selected criterion. For fields with several values, one shared value is enough to match the reference case. You can also choose a value directly. For years, you can allow a range around the target year.</p><p>Geography matches either country or global scope, or a recorded region. Cases tagged only as Global cannot match by region. Missing values do not count as matches.</p><p>A match shows that cases share characteristics. It does not establish cause and effect. Read each case’s sources, response and limitations before drawing conclusions.</p></div><div class="panel"><h2>Import case records</h2><p>Upload local case records as a JSON array or a CSV exported from either source worksheet. Local imports do not replace IDs already in the shared database. For CSV files, the Pathway field determines the change status. To add a case for everyone, use <a href="#/add">Add new case</a> and publish the reviewed record to GitHub. CSV files can optionally include AI Deployers and Affected Parties columns with labels separated by semicolons. JSON records may include an entities object with deployers and affected arrays. New records without entity labels are marked Not coded. The entity index updates when you import. Your changes are saved in this browser only; the source spreadsheets stay unchanged.</p><input type="file" accept=".json,.csv" id="importfile"><p id="importreport" class="small muted"></p><button data-action="reset-data">Restore original case data</button></div></div>'}
+
+// Drafting is intentionally evidence-based and local. Publishing is a separate,
+// explicit, authenticated GitHub operation after the researcher reviews the draft.
+const SHARED_REPO = 'SaraWanggg/After-the-Incident';
+const SHARED_BRANCH = 'main';
+const SHARED_PATH = 'data/cases.json';
+const SHARED_API = `https://api.github.com/repos/${SHARED_REPO}/contents/${SHARED_PATH}`;
+const SHARED_RAW = `https://raw.githubusercontent.com/${SHARED_REPO}/${SHARED_BRANCH}/${SHARED_PATH}`;
+let sharedRows = [], localRows = [], sharedNotice='', caseDraft = {}, draftTags = {}, draftEntities = {deployers:[],affected:[]}, sourceText='', sourceTitle='', draftNeighbors=[], publishing=false;
+const DRAFT_FIELDS = [
+    ['title','Case title','input'],['org','Organization(s)','input'],['year','Year of criticism','input'],['location','Country / region','input'],
+    ['domain','Sector / domain description','input'],['tech','AI system / technology','textarea'],['problem','What was criticized?','textarea'],
+    ['population','People affected','textarea'],['trigger','What prompted the criticism?','textarea'],['actors','Who raised concerns?','textarea'],
+    ['response','Organizational response','textarea'],['changed','What changed?','textarea'],['process','Timeline / process','textarea'],['outcome','Documented outcome','textarea'],['additional','Additional source links or references','textarea'],['limitations','Limitations / uncertainty','textarea']
+];
+const EDITABLE_TAGS = KEYS.filter(k=>!['Change Status','Year'].includes(k));
+
+function publicSourceUrl(value) {
+    let url;
+    try { url = new URL(String(value).trim()); } catch { throw Error('Enter a valid public HTTPS article URL.'); }
+    if (url.protocol !== 'https:' || url.username || url.password || /^(localhost|\d+(?:\.\d+){3}|\[.*\])$/i.test(url.hostname) || !url.hostname.includes('.') || /\.(local|internal|localhost)$/i.test(url.hostname)) throw Error('Use a public HTTPS article URL, without credentials.');
+    if([...url.searchParams.keys()].some(key=>/^(access[_-]?token|token|api[_-]?key|password|secret|signature|sig|auth|x-amz-signature)$/i.test(key)))throw Error('Remove access tokens or signed-link credentials; use a public article URL.');
+    url.hash = '';
+    return url.href;
+}
+function boundedText(value, max=30000) { return String(value || '').replace(/\s+/g,' ').trim().slice(0,max); }
+function urlKey(value) { try { const u=new URL(value);u.hash='';for(const k of [...u.searchParams.keys()])if(/^utm_/i.test(k))u.searchParams.delete(k);return u.href.replace(/\/$/,''); } catch {return String(value||'').trim();} }
+function extractArticle(html, contentType='text/html') {
+    if (contentType.includes('text/plain')) return {title:'',text:boundedText(html)};
+    // Parse a detached document; never insert the article's HTML into the application.
+    const doc = new DOMParser().parseFromString(html,'text/html');
+    const title = boundedText(doc.querySelector('meta[property="og:title"]')?.content || doc.querySelector('h1')?.textContent || doc.title,250);
+    doc.querySelectorAll('script,style,nav,footer,header,aside,noscript,iframe,form,svg,button').forEach(el=>el.remove());
+    const main = doc.querySelector('article') || doc.querySelector('main') || doc.body;
+    return {title,text:boundedText(main?.textContent)};
+}
+async function readPublicSource(url, fetcher=fetch) {
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+    try {
+        const response=await fetcher(publicSourceUrl(url),{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal});
+        if(!response.ok)throw Error('Source returned an error.');
+        const type=response.headers.get('content-type')||'';
+        if(!/text\/(html|plain)|application\/xhtml\+xml/i.test(type))throw Error('This source is not a readable webpage.');
+        const length=Number(response.headers.get('content-length'));if(length>2000000)throw Error('This source is too large to read here.');
+        const reader=response.body?.getReader();if(!reader)throw Error('This source could not be read.');
+        const decoder=new TextDecoder();let text='',bytes=0;
+        while(true){const {done,value}=await reader.read();if(done)break;bytes+=value.byteLength;if(bytes>2000000){await reader.cancel();throw Error('This source is too large to read here.');}text+=decoder.decode(value,{stream:true});}text+=decoder.decode();
+        const article=extractArticle(text,type);if(article.text.length<80)throw Error('The webpage did not contain enough readable text.');return article;
+    }finally{clearTimeout(timer);}
+}
+function snippets(text, pattern, max=220) {
+    const pieces=boundedText(text).match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g)||[];
+    const sentence=pieces.map(x=>x.trim()).find(x=>x.length>=25&&pattern.test(x));
+    if(!sentence)return '';
+    return sentence.length>max?sentence.slice(0,max-1).replace(/\s+\S*$/,'')+'…':sentence;
+}
+const STOP_WORDS=new Set('the a an and to of in for on that this with as by at is was were be been are or from it its has have had not but they their can could would will said says after before about into than more case system ai'.split(' '));
+function wordSet(s) {return new Set(String(s||'').toLowerCase().match(/[a-z][a-z-]{2,}/g)?.filter(w=>!STOP_WORDS.has(w))||[]);}
+function similarCases(draft, corpus=data) {
+    const query=wordSet([draft.title,draft.domain,draft.tech,draft.problem,draft.trigger].join(' '));
+    if(!query.size)return [];
+    return corpus.map(c=>{const w=wordSet([c.title,c.domain,c.tech,c.problem,c.trigger].join(' '));const overlap=[...query].filter(x=>w.has(x)).length;return {id:c.id,title:c.title,score:overlap/Math.sqrt(query.size*Math.max(1,w.size)),overlap,c};}).filter(x=>x.overlap>=3&&x.score>=0.13).sort((a,b)=>b.score-a.score).slice(0,5);
+}
+function suggestedTags(draft, corpus=data) {
+    const d=derive({...draft,id:'',status:draft.status||'',year:draft.year||''});
+    const neighbors=similarCases(draft,corpus);
+    const tags=Object.fromEntries(EDITABLE_TAGS.map(k=>[k,(d[k]||[]).filter(Boolean)]));
+    // Similar precedent supplies a fallback only when at least two strong neighbors agree.
+    for(const key of ['Industry / Sector','AI Application']){
+        if(tags[key].length)continue;
+        const votes=new Map();neighbors.forEach(n=>vals(n.c,key).forEach(v=>votes.set(v,(votes.get(v)||0)+1)));
+        const best=[...votes].sort((a,b)=>b[1]-a[1])[0];if(best&&best[1]>=2)tags[key]=[best[0]];
+    }
+    if(!draft.location)tags.Geography=[];
+    if(!draft.org)tags['Organization Type']=[];
+    if(!draft.trigger)tags['Criticism Channel']=[];
+    if(!draft.status)tags['Response Type']=[];
+    return {tags,neighbors:neighbors.map(({id,title,score})=>({id,title,score}))};
+}
+function mentionLabels(text,key) {
+    const haystack=String(text||'').toLowerCase();
+    return entityIndex(key).map(x=>x.label).filter(label=>label.length>=4&&haystack.includes(label.toLowerCase())).slice(0,6);
+}
+function draftFromSource(url,text,title='') {
+    const body=boundedText(text);if(body.length<80)throw Error('Paste a source excerpt of at least 80 characters to draft a new case.');
+    return {primary:publicSourceUrl(url),title:boundedText(title,250),org:mentionLabels(body,'AI Deployers').join('; '),year:'',location:'',domain:'',tech:snippets(body,/algorithm|automated|AI system|artificial intelligence|model|facial recognition|chatbot/i),
+        problem:snippets(body,/bias|discriminat|unfair|fairness|alleg|critic|concern|exclud|privacy|harm/i),population:snippets(body,/affected|disproportionately|excluded|people|applicants|patients|workers/i),
+        trigger:snippets(body,/lawsuit|complaint|protest|audit|report|investigat|critic|researchers/i),actors:snippets(body,/researchers|advocates|civil society|rights group|regulator|plaintiffs/i),
+        response:snippets(body,/respond|announc|suspend|withdraw|stop|removed|updated|revis|denied|refused|settled|said it would/i),changed:'',process:'',outcome:'',additional:'',limitations:'',status:''};
+}
+function draftOption(key,value) {return `<option value="${esc(key)}" ${value===key?'selected':''}>${esc(key)}</option>`;}
+function fieldControl([key,label,type]) {
+    const required=['title','problem','response'].includes(key)?'required':'';
+    return `<label class="draft-field"><span>${esc(label)}${required?' *':''}</span>${type==='textarea'?`<textarea rows="3" data-draft="${key}" ${required}>${esc(caseDraft[key]||'')}</textarea>`:`<input type="text" data-draft="${key}" value="${esc(caseDraft[key]||'')}" ${required}>`}</label>`;
+}
+function draftTagControl(key) {
+    const options=key==='Industry / Sector'?SECTOR_LABELS:key==='AI Application'?APP_LABELS:[...new Set(data.flatMap(c=>vals(c,key)))].sort();
+    const choices=[...new Set([...options,...(draftTags[key]||[])])];
+    return `<fieldset class="draft-tag-group"><legend>${esc(key)}</legend><div class="draft-tag-options">${choices.map(value=>`<label><input type="checkbox" data-draft-tag="${esc(key)}" value="${esc(value)}" ${(draftTags[key]||[]).includes(value)?'checked':''}> ${esc(value)}</label>`).join('')||'<span class="muted">No suggested values</span>'}</div></fieldset>`;
+}
+function newCasePage() {
+    const status=caseDraft.status||'';
+    const isDraft=Boolean(caseDraft.primary);
+    const duplicate=isDraft?sharedRows.filter(c=>urlKey(c.primary)===urlKey(caseDraft.primary)):[];
+    return `<div class="pagehead"><div><h1>Add new case</h1><p class="sub">Draft a case from a source, review the coding, then publish it to the shared database.</p></div><button data-action="refresh-shared">Refresh shared database</button></div>
+    <p class="small muted" id="shared-notice">${esc(sharedNotice||'Published records are stored in the GitHub database. Local imports are separate.')}</p>
+    <section class="panel draft-panel"><h2>1. Source</h2><div class="draft-field"><label for="source-url">Article or report URL</label><input type="url" id="source-url" placeholder="https://…" value="${esc(caseDraft.primary||'')}"></div><div class="actions"><button data-action="read-source">Read website</button><button data-action="draft-source" class="primary">Draft from source text</button></div><p class="small muted">Some publishers block website reading. Paste the relevant article text below if that happens. Only short excerpts are used in the draft; review and rewrite them before publishing.</p><label class="draft-field">Source title (optional)<input type="text" id="source-title" value="${esc(sourceTitle)}"></label><label class="draft-field">Source text<textarea id="source-text" rows="8" placeholder="Paste the relevant report text…">${esc(sourceText)}</textarea></label><p id="source-feedback" role="status" class="small"></p></section>
+    ${isDraft?`<section class="panel draft-panel"><h2>2. Review case and tags</h2><p class="notice">This is a provisional draft based on source excerpts, coding rules, and similar cases. It does not establish facts or independently verify outcomes. Fill any missing fields and confirm the change status.</p>${duplicate.length?`<p class="notice">This source already appears in ${duplicate.map(c=>esc(c.id)).join(', ')}. Check whether this is a distinct case.</p>`:''}<div class="draft-grid">${DRAFT_FIELDS.map(fieldControl).join('')}</div><label class="draft-field">Change status *<select data-draft="status" required><option value="">Choose after reviewing the response</option>${['Changed','No Meaningful Change'].map(v=>draftOption(v,status)).join('')}</select></label><button data-action="suggest-draft-tags">Refresh suggested tags from edited fields</button><div class="draft-tags">${EDITABLE_TAGS.map(draftTagControl).join('')}</div><label class="draft-field">AI deployers (semicolon-separated)<input data-draft-entity="deployers" value="${esc(draftEntities.deployers.join('; '))}"></label><label class="draft-field">Affected parties (semicolon-separated)<input data-draft-entity="affected" value="${esc(draftEntities.affected.join('; '))}"></label><p class="small muted">Entity suggestions are mentions from existing case labels, not proof of responsibility. Verify roles before submission.</p><h3>Similar cases used for context</h3><ul>${draftNeighbors.map(n=>`<li><a href="#/cases/${esc(n.id)}">${esc(n.id)} · ${esc(n.title)}</a></li>`).join('')||'<li>No close precedent found; use your own judgment.</li>'}</ul></section>
+    <section class="panel draft-panel"><h2>3. Publish to the shared database</h2><p>Publish appends a new case to <a href="https://github.com/${SHARED_REPO}/blob/main/data/cases.json" target="_blank" rel="noopener noreferrer">data/cases.json</a> on GitHub. It does not replace existing cases. A new case ID is assigned from the latest file.</p><label class="draft-field">GitHub fine-grained access token<input type="password" id="github-token" autocomplete="off" spellcheck="false" placeholder="Enter only your own repository-scoped token"></label><p class="small muted">Use a token with access to this repository and Contents: read/write. The token goes directly to GitHub and is not included in the case, saved in browser storage, or sent to the article website. <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer">Manage tokens on GitHub</a>.</p><label class="draft-confirm"><input type="checkbox" id="draft-confirm"> I reviewed the source, case details, labels, and duplicate check. Publish this record to the public shared database.</label><div class="actions"><button class="primary" data-action="publish-case" ${publishing?'disabled':''}>Publish case to GitHub</button><button data-action="clear-draft">Clear draft</button></div><p role="status" id="publish-feedback" class="small"></p></section>`:''}`;
+}
+function captureDraft() {
+    const url=$('#source-url'),body=$('#source-text'),title=$('#source-title');if(body)sourceText=body.value.slice(0,30000);if(title)sourceTitle=title.value.slice(0,250);
+    document.querySelectorAll('[data-draft]').forEach(el=>caseDraft[el.dataset.draft]=el.value.trim());
+    if(caseDraft.primary&&url)caseDraft.primary=url.value.trim();
+    document.querySelectorAll('[data-draft-entity]').forEach(el=>draftEntities[el.dataset.draftEntity]=entityList(el.value.split(';')));
+    for(const key of EDITABLE_TAGS)if(document.querySelector('[data-draft-tag]'))draftTags[key]=[...document.querySelectorAll('[data-draft-tag]')].filter(el=>el.dataset.draftTag===key&&el.checked).map(el=>el.value);
+}
+function feedback(id,message,error=false){const el=$(id);if(el){el.textContent=message;el.className='small '+(error?'draft-error':'muted');}}
+function buildApprovedCase(draft,tags,entities) {
+    const source=publicSourceUrl(draft.primary);
+    for(const key of ['title','problem','response'])if(!String(draft[key]||'').trim())throw Error('Fill in the case title, criticism, and organizational response before publishing.');
+    if(!['Changed','No Meaningful Change'].includes(draft.status))throw Error('Review and choose a change status before publishing.');
+    const year=String(draft.year||'').trim();if(year&&!/^(19|20)\d{2}$/.test(year))throw Error('Use a four-digit criticism year, or leave it blank if unknown.');
+    const record=Object.fromEntries(DRAFT_FIELDS.map(([k])=>[k,String(draft[k]||'').trim()]));
+    record.status=draft.status;record.pathway=draft.status==='Changed'?'Critique → Change':'Critique → No Meaningful Change';record.primary=source;
+    record.tags=Object.fromEntries(EDITABLE_TAGS.map(k=>[k,entityList(tags[k])]));
+    record.tags.Year=year?[year]:[];record.tags['Change Status']=[draft.status];
+    record.tags['Industry / Sector']=record.tags['Industry / Sector'].map(canonicalSector).filter(Boolean);
+    record.tags['AI Application']=record.tags['AI Application'].map(v=>canonicalApplication(v,record)).filter(Boolean);
+    record.entities={deployers:entityList(entities.deployers),affected:entityList(entities.affected),coding:'Provisional; researcher reviewed source and suggested labels'};
+    return record;
+}
+function utf8ToBase64(text){const bytes=new TextEncoder().encode(text);let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(binary);}
+function base64ToUtf8(text){return new TextDecoder().decode(Uint8Array.from(atob(text.replace(/\s/g,'')),x=>x.charCodeAt(0)));}
+function validateSharedRows(rows){if(!Array.isArray(rows)||rows.some(c=>!c||typeof c.id!=='string'||typeof c.title!=='string')||new Set(rows.map(c=>c.id)).size!==rows.length)throw Error('The shared file has invalid or duplicate case IDs. No changes were made.');return rows;}
+function nextCaseId(rows,status){const prefix=status==='Changed'?'PAI-':'DAI-';const used=new Set(rows.map(c=>c.id));let n=Math.max(0,...rows.filter(c=>new RegExp('^'+prefix+'\\d+$').test(c.id)).map(c=>Number(c.id.slice(prefix.length))))+1;let id;do{id=prefix+String(n++).padStart(3,'0');}while(used.has(id));return id;}
+async function readSharedDatabase(fetcher=fetch){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);try{const response=await fetcher(SHARED_RAW+`?refresh=${Date.now()}`,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});if(!response.ok)throw Error('Unable to refresh the shared case database.');return validateSharedRows(await response.json());}finally{clearTimeout(timer);}}
+function applySharedRows(rows){sharedRows=validateSharedRows(rows);originalById=Object.fromEntries(sharedRows.map(c=>[c.id,c]));const ids=new Set(sharedRows.map(c=>c.id));localRows=localRows.filter(c=>!ids.has(c.id));install([...sharedRows,...localRows]);}
+async function appendSharedCase(record,token,fetcher=fetch) {
+    if(!token)throw Error('Enter your GitHub repository access token.');
+    const headers={Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+    const get=await fetcher(`${SHARED_API}?ref=${SHARED_BRANCH}`,{headers,cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
+    if(!get.ok)throw Error(get.status===401||get.status===403?'GitHub rejected authorization. Check the token and repository permissions.':`Unable to read the shared JSON (GitHub ${get.status}).`);
+    const current=await get.json();if(current.type!=='file'||current.encoding!=='base64'||!current.sha||!current.content)throw Error('GitHub did not return an editable case file. No changes were made.');
+    const rows=validateSharedRows(JSON.parse(base64ToUtf8(current.content)));
+    if(rows.some(c=>String(c.title).trim().toLowerCase()===record.title.toLowerCase()&&urlKey(c.primary)===urlKey(record.primary)))throw Error('A case with the same title and source already exists. No duplicate was added.');
+    const stored={...record,id:nextCaseId(rows,record.status)};const updated=[...rows,stored];
+    const put=await fetcher(SHARED_API,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',body:JSON.stringify({message:`Add research case ${stored.id}`,branch:SHARED_BRANCH,sha:current.sha,content:utf8ToBase64(JSON.stringify(updated,null,2)+'\n')})});
+    if(!put.ok)throw Error(put.status===409||put.status===422?'The file changed or could not be updated. Refresh and review the latest database before retrying; no overwrite was attempted.':put.status===401||put.status===403?'GitHub rejected write access. Check Contents: read/write and repository access.':`GitHub did not confirm the save (${put.status}). Refresh before retrying.`);
+    const result=await put.json();if(!result.commit?.sha)throw Error('GitHub did not confirm a commit. Refresh the database before retrying.');return {record:stored,rows:updated,sha:result.commit.sha};
+}
+function prepareDraft(url){caseDraft=draftFromSource(url,sourceText,sourceTitle);const suggestion=suggestedTags(caseDraft);draftTags=suggestion.tags;draftNeighbors=suggestion.neighbors;draftEntities={deployers:mentionLabels(sourceText,'AI Deployers'),affected:mentionLabels(sourceText,'Affected Parties')};render();}
+async function handleNewCaseAction(action){
+    if(!['read-source','draft-source','suggest-draft-tags','publish-case','clear-draft','refresh-shared'].includes(action))return false;
+    const url=$('#source-url')?.value||caseDraft.primary||'';
+    if(action==='read-source'){
+        captureDraft();feedback('#source-feedback','Reading the public source…');
+        try{const article=await readPublicSource(url);sourceText=article.text;sourceTitle=article.title;prepareDraft(url);feedback('#source-feedback','Source loaded. A provisional draft is ready for review.');}catch{feedback('#source-feedback','This website could not be read here. Paste the relevant article text and title, then draft from that text.',true);}return true;
+    }
+    if(action==='draft-source'){
+        captureDraft();try{prepareDraft(url);feedback('#source-feedback','Draft prepared. Review and complete the case below.');}catch(err){feedback('#source-feedback',err.message,true);}return true;
+    }
+    if(action==='suggest-draft-tags'){captureDraft();const result=suggestedTags(caseDraft);draftTags=result.tags;draftNeighbors=result.neighbors;render();return true;}
+    if(action==='clear-draft'){caseDraft={};draftTags={};draftEntities={deployers:[],affected:[]};sourceTitle='';sourceText='';draftNeighbors=[];render();return true;}
+    if(action==='refresh-shared'){captureDraft();try{applySharedRows(await readSharedDatabase());sharedNotice=`Shared database refreshed: ${sharedRows.length} published cases.`;render();}catch(err){feedback('#shared-notice',err.message,true);}return true;}
+    if(action==='publish-case'){
+        if(publishing)return true;
+        captureDraft();const tokenField=$('#github-token'),confirm=$('#draft-confirm');
+        if(!confirm?.checked){feedback('#publish-feedback','Check the review confirmation before publishing.',true);return true;}
+        if(location.protocol!=='https:'&&!['localhost','127.0.0.1'].includes(location.hostname)){feedback('#publish-feedback','Open the site over HTTPS or run the local web server to publish securely.',true);return true;}
+        let token=tokenField?.value.trim()||'';if(tokenField)tokenField.value='';
+        publishing=true;const button=$('[data-action="publish-case"]');if(button)button.disabled=true;feedback('#publish-feedback','Saving to the shared JSON on GitHub…');
+        try{const record=buildApprovedCase(caseDraft,draftTags,draftEntities);const result=await appendSharedCase(record,token);applySharedRows(result.rows);sharedNotice=`Published ${result.record.id}. GitHub commit ${result.sha.slice(0,7)}.`;caseDraft={};draftTags={};draftEntities={deployers:[],affected:[]};sourceText='';sourceTitle='';draftNeighbors=[];filters={};query='';selectionView=false;page=1;nav('/cases/'+result.record.id);}
+        catch(err){feedback('#publish-feedback',err.message,true);}finally{token='';publishing=false;if(button)button.disabled=false;}return true;
+    }
+    return true;
+}
 
 // Navigation, event handling, import/export, and initialization.
-function render() { let route = location.hash.slice(1) || '/'; $('#app').innerHTML = route === '/explore' ? explore() : route === '/compare' ? compare() : route === '/about' ? about() : route === '/entities' ? entitiesPage() : route.startsWith('/cases/') ? detail(byId[decodeURIComponent(route.split('/')[2])]) : home(); document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + route)); updateBar(); }
+function render() { let route = location.hash.slice(1) || '/'; $('#app').innerHTML = route === '/explore' ? explore() : route === '/compare' ? compare() : route === '/about' ? about() : route === '/entities' ? entitiesPage() : route === '/add' ? newCasePage() : route.startsWith('/cases/') ? (sharedNotice.startsWith('Published ') ? '<p class="notice">'+esc(sharedNotice)+'</p>' : '')+detail(byId[decodeURIComponent(route.split('/')[2])]) : home(); document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + route)); updateBar(); }
 function refreshResults() { let el = $('#results'); if (el)
     el.innerHTML = resultContent(); updateBar(); }
 function exportCsv() { const cs = [...selected].map(id => byId[id]).filter(Boolean), lines = [['Case ID', 'Case title', ...KEYS, ...ENTITY_KEYS, 'Organizational response', 'Primary source', 'Additional sources'], ...cs.map(c => [c.id, c.title, ...KEYS.map(k => k === 'Geography' ? geoDisplay(c) : show(c, k)), ...ENTITY_KEYS.map(k => entityText(c, k)), c.response, c.primary, c.additional])]; const csv = lines.map(a => a.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n'); const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })), a = document.createElement('a'); a.href = url; a.download = 'after-the-incident-comparison.csv'; a.click(); URL.revokeObjectURL(url); }
@@ -1418,7 +1612,7 @@ else if (a === 'export')
 else if (a === 'reset-data') {
     localStorage.removeItem('pai-data');
     location.reload();
-} });
+} else { handleNewCaseAction(a); } });
 document.addEventListener('input', e => { const t = e.target; if (t.id === 'query') {
     query = t.value;
     page = 1;
@@ -1499,12 +1693,12 @@ else if (t.id === 'importfile' && t.files[0]) {
         let f = t.files[0], s = await f.text(), rows = f.name.endsWith('.json') ? JSON.parse(s) : csvRecords(s);
         if (!Array.isArray(rows))
             throw Error('The JSON file must contain an array of case records.');
-        let valid = rows.filter(c => c.id && c.title && ['Changed', 'No Meaningful Change'].includes(c.status)), all = new Map(data.map(c => [c.id, c]));
-        valid.forEach(c => { const old = all.get(c.id); if (!c.entities && old && old.org === c.org && old.population === c.population)
-            c.entities = old.entities; all.set(c.id, c); });
-        install([...all.values()]);
-        localStorage.setItem('pai-data', JSON.stringify(data));
-        $('#importreport').textContent = valid.length + ' records imported; ' + (rows.length - valid.length) + ' skipped because a case ID, title or valid change status is missing. ' + data.filter(c => KEYS.some(k => !vals(c, k).length)).length + ' records have missing tag values.';
+        const sharedIds=new Set(sharedRows.map(c=>c.id));
+        let valid = rows.filter(c => c.id && c.title && ['Changed', 'No Meaningful Change'].includes(c.status) && !sharedIds.has(c.id)), all = new Map(localRows.map(c => [c.id, c]));
+        valid.forEach(c => { const old = all.get(c.id); if (!c.entities && old && old.org === c.org && old.population === c.population) c.entities = old.entities; all.set(c.id, c); });
+        localRows=[...all.values()];applySharedRows(sharedRows);
+        localStorage.setItem('pai-data', JSON.stringify(localRows));
+        $('#importreport').textContent = valid.length + ' records imported locally; ' + (rows.length - valid.length) + ' skipped because a required field is missing or the ID already belongs to the shared database. Local imports are not published.';
         updateBar();
     }
     catch (err) {
@@ -1516,11 +1710,14 @@ async function initialize() {
     try {
         // Standalone build embeds the same JSON; the source edition loads data/cases.json.
         const embedded = document.getElementById('case-snapshot');
-        const rows = embedded ? JSON.parse(embedded.textContent) : await fetch('data/cases.json').then(r => { if (!r.ok)
+        let rows = embedded ? JSON.parse(embedded.textContent) : await fetch('data/cases.json',{cache:'no-store'}).then(r => { if (!r.ok)
             throw Error('Unable to read cases.json'); return r.json(); });
-        originalById = Object.fromEntries(rows.map(c => [c.id, c]));
+        if(!embedded && location.protocol==='https:' && !['localhost','127.0.0.1'].includes(location.hostname)){
+            try{rows=await readSharedDatabase();sharedNotice='Loaded the latest shared database from GitHub.';}catch{sharedNotice='Showing the deployed snapshot; refresh the shared database to try again.';}
+        }
         const stored = localStorage.getItem('pai-data');
-        install(stored ? JSON.parse(stored) : rows);
+        try{localRows=stored?JSON.parse(stored):[];if(!Array.isArray(localRows))localRows=[];}catch{localRows=[];}
+        applySharedRows(rows);
         render();
     }
     catch (err) {
