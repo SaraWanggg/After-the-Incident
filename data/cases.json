@@ -36,6 +36,18 @@
       "AI Application": [
         "Content Discovery"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "General Public"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -75,6 +87,18 @@
       "AI Application": [
         "Content Discovery"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Applicants & Beneficiaries"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -116,6 +140,20 @@
       "AI Application": [
         "Screening & Assessment"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies",
+        "Other Businesses"
+      ],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Applicants & Beneficiaries"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -158,6 +196,19 @@
       "AI Application": [
         "Screening & Assessment"
       ]
+    },
+    "entityCategories": {
+      "deployers": [],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Applicants & Beneficiaries"
+      ],
+      "review": {
+        "deployers": [
+          "No specific AI deployer established in the existing record."
+        ],
+        "affected": []
+      }
     }
   },
   {
@@ -205,6 +256,18 @@
       "Geography": [
         "Mainland China"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Consumers & Users"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -251,6 +314,20 @@
       "AI Application": [
         "Screening & Assessment"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies"
+      ],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Vulnerable Groups",
+        "Applicants & Beneficiaries"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -298,6 +375,19 @@
       "AI Application": [
         "Screening & Assessment"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies"
+      ],
+      "affected": [
+        "Vulnerable Groups",
+        "General Public"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -342,6 +432,18 @@
       "AI Application": [
         "Screening & Assessment"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies"
+      ],
+      "affected": [
+        "Applicants & Beneficiaries"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -382,6 +484,19 @@
       "AI Application": [
         "Content Generation"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Consumers & Users",
+        "General Public"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -426,6 +541,18 @@
       "AI Application": [
         "Public Safety & Justice"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies"
+      ],
+      "affected": [
+        "General Public"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -466,6 +593,18 @@
       "AI Application": [
         "Screening & Assessment"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies"
+      ],
+      "affected": [
+        "Applicants & Beneficiaries"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -512,6 +651,19 @@
       "AI Application": [
         "Screening & Assessment"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Racial & Ethnic Groups",
+        "Applicants & Beneficiaries"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -557,6 +709,19 @@
       "AI Application": [
         "Public Safety & Justice"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Law Enforcement & Justice"
+      ],
+      "affected": [
+        "Racial & Ethnic Groups",
+        "General Public"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -601,6 +766,19 @@
       "AI Application": [
         "Content Generation"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Consumers & Users"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -645,6 +823,19 @@
       "AI Application": [
         "Content Generation"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Consumers & Users"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -692,6 +883,20 @@
       "AI Application": [
         "Identity & Biometrics"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Racial & Ethnic Groups",
+        "Gender & Sexual Identity",
+        "General Public"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -736,6 +941,19 @@
       "AI Application": [
         "Screening & Assessment"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Healthcare & Insurance"
+      ],
+      "affected": [
+        "Racial & Ethnic Groups",
+        "Applicants & Beneficiaries"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -781,6 +999,19 @@
       "AI Application": [
         "Public Safety & Justice"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Law Enforcement & Justice"
+      ],
+      "affected": [
+        "Racial & Ethnic Groups",
+        "General Public"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -826,6 +1057,19 @@
       "AI Application": [
         "Screening & Assessment"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies"
+      ],
+      "affected": [
+        "Age Groups",
+        "Vulnerable Groups"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -871,6 +1115,20 @@
       "AI Application": [
         "Content Discovery"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Racial & Ethnic Groups",
+        "Consumers & Users",
+        "General Public"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -919,6 +1177,20 @@
       "AI Application": [
         "Content Discovery"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Age Groups",
+        "Applicants & Beneficiaries"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -963,6 +1235,19 @@
       "AI Application": [
         "Content Generation"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Consumers & Users"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -1008,6 +1293,19 @@
       "AI Application": [
         "Content Generation"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Consumers & Users"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -1054,6 +1352,20 @@
       "AI Application": [
         "Content Generation"
       ]
+    },
+    "entityCategories": {
+      "deployers": [],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Age Groups",
+        "Vulnerable Groups"
+      ],
+      "review": {
+        "deployers": [
+          "Nudify website operators: The operators are not individually identified; their organization type is not established."
+        ],
+        "affected": []
+      }
     }
   },
   {
@@ -1094,6 +1406,19 @@
       "AI Application": [
         "Identity & Biometrics"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Other Businesses"
+      ],
+      "affected": [
+        "Racial & Ethnic Groups",
+        "Consumers & Users"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -1134,6 +1459,19 @@
       "AI Application": [
         "Identity & Biometrics"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Consumers & Users",
+        "General Public"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -1178,6 +1516,19 @@
         "United States",
         "Mainland China"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Educational Institutions"
+      ],
+      "affected": [
+        "Age Groups",
+        "Applicants & Beneficiaries"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -1217,6 +1568,18 @@
       "AI Application": [
         "Screening & Assessment"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Applicants & Beneficiaries"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -1256,6 +1619,18 @@
       "AI Application": [
         "Screening & Assessment"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies"
+      ],
+      "affected": [
+        "Applicants & Beneficiaries"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -1295,6 +1670,18 @@
       "AI Application": [
         "Screening & Assessment"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Educational Institutions"
+      ],
+      "affected": [
+        "Workers & Professionals"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -1335,6 +1722,19 @@
       "AI Application": [
         "Public Safety & Justice"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies",
+        "Law Enforcement & Justice"
+      ],
+      "affected": [
+        "General Public"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -1376,6 +1776,18 @@
       "Criticized Theme": [
         "Other Discrimination"
       ]
+    },
+    "entityCategories": {
+      "deployers": [],
+      "affected": [
+        "General Public"
+      ],
+      "review": {
+        "deployers": [
+          "No specific AI deployer established in the existing record."
+        ],
+        "affected": []
+      }
     }
   },
   {
@@ -1416,6 +1828,20 @@
       "AI Application": [
         "Content Generation"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Consumers & Users"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": [
+          "People targeted by abusive output: The particular affected groups are not identified in this label."
+        ]
+      }
     }
   },
   {
@@ -1456,6 +1882,19 @@
       "AI Application": [
         "Content Generation"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Consumers & Users",
+        "General Public"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -1496,6 +1935,19 @@
       "AI Application": [
         "Content Discovery"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Consumers & Users",
+        "General Public"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -1536,6 +1988,18 @@
       "AI Application": [
         "Data & Training"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Consumers & Users"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -1576,6 +2040,19 @@
       "AI Application": [
         "Content Generation"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Consumers & Users",
+        "Workers & Professionals"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -1615,6 +2092,18 @@
       "AI Application": [
         "Content Generation"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Consumers & Users"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -1654,6 +2143,18 @@
       "AI Application": [
         "Content Generation"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Other Businesses"
+      ],
+      "affected": [
+        "Consumers & Users"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -1693,6 +2194,18 @@
       "AI Application": [
         "Identity & Biometrics"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "General Public"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -1732,6 +2245,18 @@
       "AI Application": [
         "Public Safety & Justice"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "General Public"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -1772,6 +2297,19 @@
       "AI Application": [
         "Identity & Biometrics"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Consumers & Users",
+        "General Public"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -1816,6 +2354,19 @@
       "AI Application": [
         "Content Generation"
       ]
+    },
+    "entityCategories": {
+      "deployers": [],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Vulnerable Groups"
+      ],
+      "review": {
+        "deployers": [
+          "DeepNude developer: The developer is not identified as a company or other institution."
+        ],
+        "affected": []
+      }
     }
   },
   {
@@ -1858,6 +2409,19 @@
       "AI Application": [
         "Data & Training"
       ]
+    },
+    "entityCategories": {
+      "deployers": [],
+      "affected": [
+        "Consumers & Users",
+        "General Public"
+      ],
+      "review": {
+        "deployers": [
+          "No specific AI deployer established in the existing record."
+        ],
+        "affected": []
+      }
     }
   },
   {
@@ -1900,6 +2464,19 @@
       "AI Application": [
         "Data & Training"
       ]
+    },
+    "entityCategories": {
+      "deployers": [],
+      "affected": [
+        "Consumers & Users",
+        "General Public"
+      ],
+      "review": {
+        "deployers": [
+          "No specific AI deployer established in the existing record."
+        ],
+        "affected": []
+      }
     }
   },
   {
@@ -1944,6 +2521,19 @@
       "AI Application": [
         "Content Generation"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Consumers & Users",
+        "General Public"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -1988,6 +2578,19 @@
       "AI Application": [
         "Content Generation"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Vulnerable Groups"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -2033,6 +2636,20 @@
       "AI Application": [
         "Content Discovery"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Applicants & Beneficiaries",
+        "Workers & Professionals"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -2077,6 +2694,19 @@
       "AI Application": [
         "Content Generation"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Vulnerable Groups"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -2120,6 +2750,20 @@
       "AI Application": [
         "Content Moderation"
       ]
+    },
+    "entityCategories": {
+      "deployers": [],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Age Groups",
+        "Vulnerable Groups"
+      ],
+      "review": {
+        "deployers": [
+          "No specific AI deployer established in the existing record."
+        ],
+        "affected": []
+      }
     }
   },
   {
@@ -2163,6 +2807,19 @@
       "AI Application": [
         "Content Moderation"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Vulnerable Groups"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -2209,6 +2866,20 @@
       "AI Application": [
         "Content Moderation"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Age Groups",
+        "Vulnerable Groups"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -2255,6 +2926,20 @@
       "AI Application": [
         "Content Generation"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Age Groups",
+        "Vulnerable Groups"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -2298,6 +2983,19 @@
       "AI Application": [
         "Content Generation"
       ]
+    },
+    "entityCategories": {
+      "deployers": [],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Age Groups"
+      ],
+      "review": {
+        "deployers": [
+          "No specific AI deployer established in the existing record."
+        ],
+        "affected": []
+      }
     }
   },
   {
@@ -2341,6 +3039,20 @@
       "AI Application": [
         "Content Moderation"
       ]
+    },
+    "entityCategories": {
+      "deployers": [],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Age Groups",
+        "Vulnerable Groups"
+      ],
+      "review": {
+        "deployers": [
+          "No specific AI deployer established in the existing record."
+        ],
+        "affected": []
+      }
     }
   },
   {
@@ -2385,6 +3097,19 @@
       "AI Application": [
         "Content Moderation"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Consumers & Users"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -2428,6 +3153,18 @@
       "AI Application": [
         "Public Safety & Justice"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies"
+      ],
+      "affected": [
+        "Vulnerable Groups"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -2476,6 +3213,19 @@
         "Gender Bias",
         "Other Discrimination"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies"
+      ],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Applicants & Beneficiaries"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -2520,6 +3270,18 @@
       "AI Application": [
         "Screening & Assessment"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies"
+      ],
+      "affected": [
+        "Applicants & Beneficiaries"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -2564,6 +3326,18 @@
       "AI Application": [
         "Screening & Assessment"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies"
+      ],
+      "affected": [
+        "Applicants & Beneficiaries"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -2608,6 +3382,19 @@
       "AI Application": [
         "Content Discovery"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Applicants & Beneficiaries"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -2653,6 +3440,19 @@
       "AI Application": [
         "Screening & Assessment"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies"
+      ],
+      "affected": [
+        "Age Groups",
+        "Vulnerable Groups"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -2697,6 +3497,18 @@
       "AI Application": [
         "Public Safety & Justice"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Law Enforcement & Justice"
+      ],
+      "affected": [
+        "General Public"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -2743,6 +3555,22 @@
       "AI Application": [
         "Screening & Assessment"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies"
+      ],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Age Groups",
+        "Vulnerable Groups"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": [
+          "Lower-caste people: coded as a socially vulnerable group; review whether another identity category is warranted."
+        ]
+      }
     }
   },
   {
@@ -2783,6 +3611,21 @@
       "AI Application": [
         "Public Safety & Justice"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies"
+      ],
+      "affected": [
+        "Racial & Ethnic Groups",
+        "Vulnerable Groups"
+      ],
+      "review": {
+        "deployers": [
+          "Broward County: government body identified; specific deploying justice authority is not established."
+        ],
+        "affected": []
+      }
     }
   },
   {
@@ -2823,6 +3666,18 @@
       "AI Application": [
         "Identity & Biometrics"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "General Public"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -2863,6 +3718,18 @@
       "AI Application": [
         "Screening & Assessment"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies"
+      ],
+      "affected": [
+        "Vulnerable Groups"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -2902,6 +3769,18 @@
       "AI Application": [
         "Content Discovery"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Consumers & Users"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -2944,6 +3823,18 @@
       "Criticized Theme": [
         "Other Discrimination"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies"
+      ],
+      "affected": [
+        "Applicants & Beneficiaries"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -2983,6 +3874,18 @@
       "AI Application": [
         "Public Safety & Justice"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies"
+      ],
+      "affected": [
+        "Consumers & Users"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -3022,6 +3925,18 @@
       "AI Application": [
         "Public Safety & Justice"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Law Enforcement & Justice"
+      ],
+      "affected": [
+        "General Public"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -3062,6 +3977,19 @@
       "AI Application": [
         "Screening & Assessment"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies"
+      ],
+      "affected": [
+        "Age Groups",
+        "Vulnerable Groups"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -3102,6 +4030,18 @@
       "AI Application": [
         "Public Safety & Justice"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Law Enforcement & Justice"
+      ],
+      "affected": [
+        "Vulnerable Groups"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -3142,6 +4082,19 @@
       "AI Application": [
         "Public Safety & Justice"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Law Enforcement & Justice"
+      ],
+      "affected": [
+        "Workers & Professionals",
+        "General Public"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -3184,6 +4137,19 @@
       "AI Application": [
         "Content Discovery"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Applicants & Beneficiaries"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -3226,6 +4192,19 @@
       "AI Application": [
         "Content Discovery"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Gender & Sexual Identity",
+        "Workers & Professionals"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -3274,6 +4253,19 @@
       "Criticized Theme": [
         "Other Discrimination"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies"
+      ],
+      "affected": [
+        "Age Groups",
+        "Vulnerable Groups"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -3315,6 +4307,18 @@
       "AI Application": [
         "Screening & Assessment"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies"
+      ],
+      "affected": [
+        "Applicants & Beneficiaries"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -3358,6 +4362,19 @@
       "AI Application": [
         "Identity & Biometrics"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Technology Companies"
+      ],
+      "affected": [
+        "Racial & Ethnic Groups",
+        "Workers & Professionals"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -3404,6 +4421,20 @@
       "AI Application": [
         "Public Safety & Justice"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies"
+      ],
+      "affected": [
+        "Racial & Ethnic Groups",
+        "Vulnerable Groups",
+        "General Public"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -3453,6 +4484,21 @@
       "Criticized Theme": [
         "Other Discrimination"
       ]
+    },
+    "entityCategories": {
+      "deployers": [],
+      "affected": [
+        "Racial & Ethnic Groups",
+        "Age Groups",
+        "Vulnerable Groups",
+        "Applicants & Beneficiaries"
+      ],
+      "review": {
+        "deployers": [
+          "Employers using Workday recruiting tools: The employers and their sectors are not identified; Workday is the named vendor, not necessarily the deployer."
+        ],
+        "affected": []
+      }
     }
   },
   {
@@ -3498,6 +4544,20 @@
       "AI Application": [
         "Public Safety & Justice"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies",
+        "Law Enforcement & Justice"
+      ],
+      "affected": [
+        "Gender & Sexual Identity",
+        "General Public"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -3546,6 +4606,19 @@
       "Geography": [
         "Mainland China"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Government Agencies",
+        "Law Enforcement & Justice"
+      ],
+      "affected": [
+        "Racial & Ethnic Groups"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   },
   {
@@ -3591,6 +4664,19 @@
       "AI Application": [
         "Screening & Assessment"
       ]
+    },
+    "entityCategories": {
+      "deployers": [
+        "Healthcare & Insurance"
+      ],
+      "affected": [
+        "Age Groups",
+        "Applicants & Beneficiaries"
+      ],
+      "review": {
+        "deployers": [],
+        "affected": []
+      }
     }
   }
 ]
