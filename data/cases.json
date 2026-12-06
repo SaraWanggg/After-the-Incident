@@ -31,10 +31,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Media, Social Platforms & Advertising"
+        "Media & Advertising"
       ],
       "AI Application": [
-        "Content discovery & presentation"
+        "Content Discovery"
       ]
     }
   },
@@ -73,7 +73,7 @@
         "Housing"
       ],
       "AI Application": [
-        "Content discovery & presentation"
+        "Content Discovery"
       ]
     }
   },
@@ -114,7 +114,7 @@
         "Finance"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
       ]
     }
   },
@@ -156,7 +156,7 @@
         "Employment"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
       ]
     }
   },
@@ -165,7 +165,7 @@
     "title": "Toutiao and Weibo Algorithm Rectification",
     "pathway": "Critique → Change",
     "domain": "Social Platform Algorithm",
-    "location": "China",
+    "location": "Mainland China",
     "org": "Toutiao, Weibo",
     "year": "2025",
     "problem": "Information cocoons, clickbait, negative emotion concentration; algorithm \"feeds what you like\"",
@@ -197,10 +197,13 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Media, Social Platforms & Advertising"
+        "Media & Advertising"
       ],
       "AI Application": [
-        "Content discovery & presentation"
+        "Content Discovery"
+      ],
+      "Geography": [
+        "Mainland China"
       ]
     }
   },
@@ -246,7 +249,7 @@
         "Public Welfare"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
       ]
     }
   },
@@ -293,7 +296,7 @@
         "Public Welfare"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
       ]
     }
   },
@@ -337,7 +340,7 @@
         "Education"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
       ]
     }
   },
@@ -377,7 +380,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Content creation & language assistance"
+        "Content Generation"
       ]
     }
   },
@@ -418,10 +421,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Law, Governance & Public Safety"
+        "Law & Governance"
       ],
       "AI Application": [
-        "Public safety & justice"
+        "Public Safety & Justice"
       ]
     }
   },
@@ -461,7 +464,7 @@
         "Education"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
       ]
     }
   },
@@ -507,7 +510,7 @@
         "Housing"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
       ]
     }
   },
@@ -549,10 +552,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Law, Governance & Public Safety"
+        "Law & Governance"
       ],
       "AI Application": [
-        "Public safety & justice"
+        "Public Safety & Justice"
       ]
     }
   },
@@ -596,7 +599,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Content creation & language assistance"
+        "Content Generation"
       ]
     }
   },
@@ -640,7 +643,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Content creation & language assistance"
+        "Content Generation"
       ]
     }
   },
@@ -687,7 +690,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Identity & biometric analysis"
+        "Identity & Biometrics"
       ]
     }
   },
@@ -731,7 +734,7 @@
         "Healthcare"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
       ]
     }
   },
@@ -773,10 +776,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Law, Governance & Public Safety"
+        "Law & Governance"
       ],
       "AI Application": [
-        "Public safety & justice"
+        "Public Safety & Justice"
       ]
     }
   },
@@ -821,7 +824,7 @@
         "Public Welfare"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
       ]
     }
   },
@@ -866,7 +869,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Content discovery & presentation"
+        "Content Discovery"
       ]
     }
   },
@@ -914,7 +917,7 @@
         "Employment"
       ],
       "AI Application": [
-        "Content discovery & presentation"
+        "Content Discovery"
       ]
     }
   },
@@ -958,7 +961,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Content creation & language assistance"
+        "Content Generation"
       ]
     }
   },
@@ -1003,7 +1006,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Content creation & language assistance"
+        "Content Generation"
       ]
     }
   },
@@ -1049,7 +1052,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Content creation & language assistance"
+        "Content Generation"
       ]
     }
   },
@@ -1089,7 +1092,7 @@
         "Retail"
       ],
       "AI Application": [
-        "Identity & biometric analysis"
+        "Identity & Biometrics"
       ]
     }
   },
@@ -1129,7 +1132,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Identity & biometric analysis"
+        "Identity & Biometrics"
       ]
     }
   },
@@ -1138,7 +1141,7 @@
     "title": "iTutorGroup automated age-rejection settlement",
     "pathway": "Critique → Change",
     "domain": "Recruitment",
-    "location": "United States / China",
+    "location": "United States / Mainland China",
     "org": "iTutorGroup; EEOC",
     "year": "2022–2023",
     "problem": "Application software allegedly rejected women aged 55+ and men aged 60+.",
@@ -1169,7 +1172,11 @@
         "Employment"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
+      ],
+      "Geography": [
+        "United States",
+        "Mainland China"
       ]
     }
   },
@@ -1208,7 +1215,7 @@
         "Employment"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
       ]
     }
   },
@@ -1247,7 +1254,7 @@
         "Immigration"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
       ]
     }
   },
@@ -1286,7 +1293,7 @@
         "Education"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
       ]
     }
   },
@@ -1323,10 +1330,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Law, Governance & Public Safety"
+        "Law & Governance"
       ],
       "AI Application": [
-        "Public safety & justice"
+        "Public Safety & Justice"
       ]
     }
   },
@@ -1361,10 +1368,13 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Law, Governance & Public Safety"
+        "Law & Governance"
       ],
       "AI Application": [
-        "Public safety & justice"
+        "Public Safety & Justice"
+      ],
+      "Criticized Theme": [
+        "Other Discrimination"
       ]
     }
   },
@@ -1404,7 +1414,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Content creation & language assistance"
+        "Content Generation"
       ]
     }
   },
@@ -1444,7 +1454,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Content creation & language assistance"
+        "Content Generation"
       ]
     }
   },
@@ -1484,7 +1494,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Content discovery & presentation"
+        "Content Discovery"
       ]
     }
   },
@@ -1524,7 +1534,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Data collection & model training"
+        "Data & Training"
       ]
     }
   },
@@ -1561,10 +1571,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Media, Social Platforms & Advertising"
+        "Media & Advertising"
       ],
       "AI Application": [
-        "Content creation & language assistance"
+        "Content Generation"
       ]
     }
   },
@@ -1603,7 +1613,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Content creation & language assistance"
+        "Content Generation"
       ]
     }
   },
@@ -1642,7 +1652,7 @@
         "Travel"
       ],
       "AI Application": [
-        "Content creation & language assistance"
+        "Content Generation"
       ]
     }
   },
@@ -1681,7 +1691,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Identity & biometric analysis"
+        "Identity & Biometrics"
       ]
     }
   },
@@ -1717,10 +1727,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Law, Governance & Public Safety"
+        "Law & Governance"
       ],
       "AI Application": [
-        "Public safety & justice"
+        "Public Safety & Justice"
       ]
     }
   },
@@ -1757,10 +1767,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Media, Social Platforms & Advertising"
+        "Media & Advertising"
       ],
       "AI Application": [
-        "Identity & biometric analysis"
+        "Identity & Biometrics"
       ]
     }
   },
@@ -1804,7 +1814,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Content creation & language assistance"
+        "Content Generation"
       ]
     }
   },
@@ -1846,7 +1856,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Data collection & model training"
+        "Data & Training"
       ]
     }
   },
@@ -1888,7 +1898,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Data collection & model training"
+        "Data & Training"
       ]
     }
   },
@@ -1932,7 +1942,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Content creation & language assistance"
+        "Content Generation"
       ]
     }
   },
@@ -1976,7 +1986,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Content creation & language assistance"
+        "Content Generation"
       ]
     }
   },
@@ -2018,10 +2028,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Media, Social Platforms & Advertising"
+        "Media & Advertising"
       ],
       "AI Application": [
-        "Content discovery & presentation"
+        "Content Discovery"
       ]
     }
   },
@@ -2065,7 +2075,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Content creation & language assistance"
+        "Content Generation"
       ]
     }
   },
@@ -2108,7 +2118,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Content moderation & safety"
+        "Content Moderation"
       ]
     }
   },
@@ -2151,7 +2161,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Content moderation & safety"
+        "Content Moderation"
       ]
     }
   },
@@ -2194,10 +2204,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Media, Social Platforms & Advertising"
+        "Media & Advertising"
       ],
       "AI Application": [
-        "Content moderation & safety"
+        "Content Moderation"
       ]
     }
   },
@@ -2243,7 +2253,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Content creation & language assistance"
+        "Content Generation"
       ]
     }
   },
@@ -2283,10 +2293,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Law, Governance & Public Safety"
+        "Law & Governance"
       ],
       "AI Application": [
-        "Content creation & language assistance"
+        "Content Generation"
       ]
     }
   },
@@ -2326,10 +2336,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Law, Governance & Public Safety"
+        "Law & Governance"
       ],
       "AI Application": [
-        "Content moderation & safety"
+        "Content Moderation"
       ]
     }
   },
@@ -2370,10 +2380,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Media, Social Platforms & Advertising"
+        "Media & Advertising"
       ],
       "AI Application": [
-        "Content moderation & safety"
+        "Content Moderation"
       ]
     }
   },
@@ -2413,10 +2423,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Law, Governance & Public Safety"
+        "Law & Governance"
       ],
       "AI Application": [
-        "Public safety & justice"
+        "Public Safety & Justice"
       ]
     }
   },
@@ -2460,7 +2470,11 @@
         "Public Welfare"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
+      ],
+      "Criticized Theme": [
+        "Gender Bias",
+        "Other Discrimination"
       ]
     }
   },
@@ -2504,7 +2518,7 @@
         "Public Welfare"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
       ]
     }
   },
@@ -2548,7 +2562,7 @@
         "Public Welfare"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
       ]
     }
   },
@@ -2592,7 +2606,7 @@
         "Employment"
       ],
       "AI Application": [
-        "Content discovery & presentation"
+        "Content Discovery"
       ]
     }
   },
@@ -2637,7 +2651,7 @@
         "Public Welfare"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
       ]
     }
   },
@@ -2678,10 +2692,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Law, Governance & Public Safety"
+        "Law & Governance"
       ],
       "AI Application": [
-        "Public safety & justice"
+        "Public Safety & Justice"
       ]
     }
   },
@@ -2727,7 +2741,7 @@
         "Public Welfare"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
       ]
     }
   },
@@ -2764,10 +2778,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Law, Governance & Public Safety"
+        "Law & Governance"
       ],
       "AI Application": [
-        "Public safety & justice"
+        "Public Safety & Justice"
       ]
     }
   },
@@ -2807,7 +2821,7 @@
         "Technology"
       ],
       "AI Application": [
-        "Identity & biometric analysis"
+        "Identity & Biometrics"
       ]
     }
   },
@@ -2847,7 +2861,7 @@
         "Public Welfare"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
       ]
     }
   },
@@ -2883,10 +2897,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Media, Social Platforms & Advertising"
+        "Media & Advertising"
       ],
       "AI Application": [
-        "Content discovery & presentation"
+        "Content Discovery"
       ]
     }
   },
@@ -2925,7 +2939,10 @@
         "Public Welfare"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
+      ],
+      "Criticized Theme": [
+        "Other Discrimination"
       ]
     }
   },
@@ -2961,10 +2978,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Law, Governance & Public Safety"
+        "Law & Governance"
       ],
       "AI Application": [
-        "Public safety & justice"
+        "Public Safety & Justice"
       ]
     }
   },
@@ -3000,10 +3017,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Law, Governance & Public Safety"
+        "Law & Governance"
       ],
       "AI Application": [
-        "Public safety & justice"
+        "Public Safety & Justice"
       ]
     }
   },
@@ -3043,7 +3060,7 @@
         "Public Welfare"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
       ]
     }
   },
@@ -3080,10 +3097,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Law, Governance & Public Safety"
+        "Law & Governance"
       ],
       "AI Application": [
-        "Public safety & justice"
+        "Public Safety & Justice"
       ]
     }
   },
@@ -3120,10 +3137,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Law, Governance & Public Safety"
+        "Law & Governance"
       ],
       "AI Application": [
-        "Public safety & justice"
+        "Public Safety & Justice"
       ]
     }
   },
@@ -3165,7 +3182,7 @@
         "Employment"
       ],
       "AI Application": [
-        "Content discovery & presentation"
+        "Content Discovery"
       ]
     }
   },
@@ -3204,10 +3221,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Media, Social Platforms & Advertising"
+        "Media & Advertising"
       ],
       "AI Application": [
-        "Content discovery & presentation"
+        "Content Discovery"
       ]
     }
   },
@@ -3252,7 +3269,10 @@
         "Public Welfare"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
+      ],
+      "Criticized Theme": [
+        "Other Discrimination"
       ]
     }
   },
@@ -3293,7 +3313,7 @@
         "Public Welfare"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
       ]
     }
   },
@@ -3336,7 +3356,7 @@
         "Employment"
       ],
       "AI Application": [
-        "Identity & biometric analysis"
+        "Identity & Biometrics"
       ]
     }
   },
@@ -3379,10 +3399,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Law, Governance & Public Safety"
+        "Law & Governance"
       ],
       "AI Application": [
-        "Public safety & justice"
+        "Public Safety & Justice"
       ]
     }
   },
@@ -3428,7 +3448,10 @@
         "Employment"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
+      ],
+      "Criticized Theme": [
+        "Other Discrimination"
       ]
     }
   },
@@ -3470,10 +3493,10 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Law, Governance & Public Safety"
+        "Law & Governance"
       ],
       "AI Application": [
-        "Public safety & justice"
+        "Public Safety & Justice"
       ]
     }
   },
@@ -3482,7 +3505,7 @@
     "title": "Xinjiang IJOP predictive policing platform: demands to shut down rejected",
     "pathway": "Critique → No Meaningful Change",
     "domain": "Policing / predictive policing and mass surveillance",
-    "location": "China (Xinjiang Uyghur Autonomous Region)",
+    "location": "Mainland China (Xinjiang Uyghur Autonomous Region)",
     "org": "Xinjiang public security authorities; Government of China",
     "year": "2018–2024",
     "problem": "The Integrated Joint Operations Platform aggregates camera, checkpoint, phone and other data and flags people as suspicious. HRW's reverse-engineering found that many lawful everyday activities were treated as indicators, and that flagging was linked to arbitrary detention of Uyghurs and other Turkic Muslims.",
@@ -3515,10 +3538,13 @@
     },
     "tags": {
       "Industry / Sector": [
-        "Law, Governance & Public Safety"
+        "Law & Governance"
       ],
       "AI Application": [
-        "Public safety & justice"
+        "Public Safety & Justice"
+      ],
+      "Geography": [
+        "Mainland China"
       ]
     }
   },
@@ -3563,7 +3589,7 @@
         "Healthcare"
       ],
       "AI Application": [
-        "Eligibility, screening & assessment"
+        "Screening & Assessment"
       ]
     }
   }
