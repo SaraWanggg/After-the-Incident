@@ -13,6 +13,73 @@ const channel = rules([['journalis|news|media|reporting|exposé|coverage', 'News
 const theme = rules([['gender|women|sexist|sexual minorities|sex discrimination|sex stereot', 'Gender Bias'], ['racial|race discrim|racist|skin tone|Black and Hispanic|people of color|ethnic|nationality|migrant backgrounds', 'Racial Bias'], ['privacy|personal.data|biometric.*consent|data processing|unauthorized|surveillance', 'Privacy'], ['exclusion|ineligible|denial|denied|unequal access|disadvantag|downgrad|wrongful|access to', 'Exclusion'], ['safety|harass|sexual assault|abusive|non.consensual|deepfake|offensive|misinformation|security', 'Safety'], ['discriminat|bias|disparit', 'Discrimination']]);
 const resp = rules([['updated.*model|model.*updated|revised.*model|new model|algorithm.*updated|updated the algorithm|redesign|revising the feature|rolled back', 'Model Update'], ['training data|delete.*data|dataset.*remov|associated images|data deletion', 'Data Modification'], ['blocked|restrict|disabled|paused|moratorium|prevented|guardrails|removed.*feature', 'Feature Restriction'], ['human override|supervisory review|human review|independent.*corroboration', 'Human Review'], ['policy|policies|terms|consent.*obligation|law amendment|ordinance|signed into law', 'Policy Change'], ['discontinued|withdraw|withdrew|taken offline|took.*offline|abandon|suspended|shutdown|ended.*deployment|stopped.*selection', 'System Withdrawal'], ['continued use|continued deployment|refused|did not modify|no substantive change|no verified remediation|no county comment|kept the law|maintained controls', 'No Action']]);
 const orgType = rules([['government|police|department|city council|city hall|ministry|home office|congress|national assembly|tax administration|\bCNAF\b|Försäkringskassan|\bDUO\b|\bTSA\b|Ofqual|court', 'Government'], ['Microsoft|Google|Twitter|Meta|Apple|Amazon|OpenAI|Air Canada|Zoom|LinkedIn|Scatter Lab|SafeRent|Rite Aid|Everalbum|HireVue|iTutorGroup|Clearview|YouTube|Uber|Workday|UnitedHealth|Goldman Sachs|Optum|Toutiao|Weibo|IBM|DeepNude|SoundThinking', 'Private Company'], ['MIT CSAIL|ImageNet team', 'Nonprofit']]);
+// Broad, purpose-based categories. Old technical and narrow application labels
+// are accepted on import but are never shown as separate filter options.
+const LAW_SECTOR = 'Law, Governance & Public Safety';
+const MEDIA_SECTOR = 'Media, Social Platforms & Advertising';
+const APPLICATION = {
+    safety: 'Public safety & justice',
+    biometric: 'Identity & biometric analysis',
+    decision: 'Eligibility, screening & assessment',
+    creation: 'Content creation & language assistance',
+    discovery: 'Content discovery & presentation',
+    moderation: 'Content moderation & safety',
+    data: 'Data collection & model training'
+};
+const SECTOR_LABELS = [LAW_SECTOR, MEDIA_SECTOR, 'Public Welfare', 'Healthcare', 'Employment', 'Housing', 'Finance', 'Education', 'Retail', 'Immigration', 'Travel', 'Technology'];
+const APP_LABELS = Object.values(APPLICATION);
+const sectorAliases = {
+    'law enforcement': LAW_SECTOR, 'law / governance': LAW_SECTOR,
+    'social media': MEDIA_SECTOR, 'media': MEDIA_SECTOR, 'advertising': MEDIA_SECTOR
+};
+const publicSafetyContext = c => /polic(?:e|ing)|law enforcement|criminal justice|criminal sentencing|airport security|recidivism|gunshot|place.based patrol|VioGén/i.test(`${c.domain || ''} ${c.tech || ''}`);
+function inferSector(c) {
+    const domain = String(c.domain || '');
+    if (publicSafetyContext(c) || /^law\b/i.test(domain)) return LAW_SECTOR;
+    if (/education|grading|student.finance/i.test(domain)) return 'Education';
+    if (/facial analysis|biometric surveillance \/ privacy/i.test(domain)) return 'Technology';
+    const legacy = pick(domain, sector)[0];
+    return legacy ? sectorAliases[legacy.toLowerCase()] || legacy : '';
+}
+function inferApplication(c) {
+    const text = `${c.tech || ''} ${c.domain || ''}`;
+    if (publicSafetyContext(c)) return APPLICATION.safety;
+    if (/content moderation|ad review|removal systems|platform content systems|automated.*nudity/i.test(text)) return APPLICATION.moderation;
+    if (/training.data|training.data permissions|dataset|data governance/.test(text.toLowerCase())) return APPLICATION.data;
+    if (/facial recognition|face recognition|facial comparison|face comparison|facial.recognition|facial verification|biometric|facial gender classification|facial analysis/i.test(text)) return APPLICATION.biometric;
+    if (/fraud|benefit controls|recruit|hiring|applicant|tenant|eligib|welfare|grading|credit limit|risk.scor|risk assessment|risk prediction|risk.profil|risk.classif|care allocation|healthcare|visa|immigration|automated routing|value.added/i.test(text)) return APPLICATION.decision;
+    if (/recommendation|feed.ranking|ad.delivery|ad.target|search|query.suggestion|image cropping|photo tagging|image classification/i.test(text)) return APPLICATION.discovery;
+    if (/generative|language model|GPT|chatbot|voice assistant|conversational|translation|deepfake|nudify|undressing|text.to.image|image generation|predictive text|summarization/i.test(text)) return APPLICATION.creation;
+    return '';
+}
+function canonicalSector(value) {
+    const key = String(value || '').trim().toLowerCase();
+    return SECTOR_LABELS.find(label => label.toLowerCase() === key) || (Object.hasOwn(sectorAliases, key) ? sectorAliases[key] : '');
+}
+function canonicalApplication(value, c) {
+    const key = String(value || '').trim().toLowerCase();
+    const canonical = APP_LABELS.find(label => label.toLowerCase() === key);
+    if (canonical) return canonical;
+    if (['predictive policing','gunshot detection','acoustic detection'].includes(key)) return APPLICATION.safety;
+    if (['risk assessment','risk scoring'].includes(key)) return publicSafetyContext(c) ? APPLICATION.safety : APPLICATION.decision;
+    if (['identity / biometric matching','facial recognition','facial analysis'].includes(key)) return publicSafetyContext(c) ? APPLICATION.safety : APPLICATION.biometric;
+    if (['hiring','fraud detection','child welfare screening','eligibility assessment','tenant screening','credit decisions','grading','applicant screening','automated decision rules','statistical model'].includes(key)) return APPLICATION.decision;
+    if (['content generation','conversational assistance','conversational ai','generative ai','translation','machine translation'].includes(key)) return APPLICATION.creation;
+    if (['image cropping','ad delivery','ad delivery algorithms','content recommendation','recommendation','search / ranking','image classification'].includes(key)) return APPLICATION.discovery;
+    if (key === 'content moderation') return APPLICATION.moderation;
+    if (key === 'training dataset') return APPLICATION.data;
+    return '';
+}
+function taxonomyValues(c, key, fallback) {
+    const reviewed = originalById[c.id];
+    // Use the reviewed snapshot if the original case is unchanged, including
+    // when the browser still has cached legacy tags from an earlier version.
+    if (reviewed && reviewed.domain === c.domain && reviewed.tech === c.tech && reviewed.problem === c.problem && reviewed.tags?.[key]?.length) return reviewed.tags[key];
+    const normalize = key === 'AI Application' ? value => canonicalApplication(value, c) : canonicalSector;
+    const previous = Array.isArray(c.tags?.[key]) ? c.tags[key] : [];
+    const normalized = [...new Set(previous.map(normalize).filter(Boolean))];
+    return normalized.length ? normalized : fallback;
+}
 function derive(c) {
     const loc = pick(c.location, countryRules), region = [...new Set(loc.map(x => regions[x]).filter(Boolean))];
     const year = String(c.year ?? '').match(/(?:19|20)\d{2}/g);
@@ -22,7 +89,7 @@ function derive(c) {
     if (t.length > 1 && t.includes('Discrimination'))
         t.splice(t.indexOf('Discrimination'), 1);
     const owner = c.org?.split(';')[0] || '';
-    const mapped = { 'Year': yr ? [yr] : [], 'Geography': loc, 'Country': loc, 'Region': region, 'Industry / Sector': pick(c.domain, sector).slice(0, 1), 'Organization Type': pick(owner, orgType).slice(0, 1), 'AI Technology': pick(c.tech + ' ' + c.domain, tech).slice(0, 1), 'AI Application': c.id === 'PAI-001' ? ['Image Cropping'] : pick(c.tech + ' ' + c.problem + ' ' + c.domain, appRules).slice(0, 1), 'Critic Type': pick(c.actors, crit), 'Criticism Channel': c.id === 'PAI-001' ? ['Public Criticism'] : pick(c.trigger, channel), 'Criticized Theme': t, 'Change Status': [c.status], 'Response Type': pick(c.response + (c.status === 'Changed' ? ' ' + c.changed + ' ' + c.process : ''), resp) };
+    const mapped = { 'Year': yr ? [yr] : [], 'Geography': loc, 'Country': loc, 'Region': region, 'Industry / Sector': [inferSector(c)].filter(Boolean), 'Organization Type': pick(owner, orgType).slice(0, 1), 'AI Technology': pick(c.tech + ' ' + c.domain, tech).slice(0, 1), 'AI Application': [inferApplication(c)].filter(Boolean), 'Critic Type': pick(c.actors, crit), 'Criticism Channel': c.id === 'PAI-001' ? ['Public Criticism'] : pick(c.trigger, channel), 'Criticized Theme': t, 'Change Status': [c.status], 'Response Type': pick(c.response + (c.status === 'Changed' ? ' ' + c.changed + ' ' + c.process : ''), resp) };
     const grounded = { 'PAI-058': { 'AI Technology': ['Risk Scoring'], 'Criticized Theme': ['Gender Bias', 'Discrimination'], 'Criticism Channel': ['Lawsuit'], 'Response Type': ['Model Update', 'Data Modification', 'Policy Change'] }, 'DAI-017': { 'AI Technology': ['Risk Scoring'], 'Criticized Theme': ['Discrimination'], 'Response Type': ['No Action'] }, 'PAI-060': { 'Response Type': ['System Withdrawal', 'Human Review'] } };
     return { ...mapped, ...grounded[c.id], ...(REVIEWED_THEMES[c.id] ? { 'Criticized Theme': REVIEWED_THEMES[c.id] } : {}) };
 }
@@ -62,6 +129,7 @@ function install(rows) {
         for (const k of KEYS) {
             tags[k] = k === 'Change Status' ? [c.status] : k === 'Criticized Theme' && REVIEWED_THEMES[c.id] && (!old[k]?.length || old[k].every(v => v === 'Not coded')) ? derived[k] : Array.isArray(old[k]) ? old[k] : derived[k];
         }
+        for (const key of ['Industry / Sector', 'AI Application']) tags[key] = taxonomyValues(c, key, derived[key]);
         if (!Array.isArray(old.Geography))
             tags.Geography = Array.isArray(old.Country) ? old.Country : derived.Geography;
         tags.Geography = [...new Set((tags.Geography || []).filter(v => v && v !== 'Not coded'))];

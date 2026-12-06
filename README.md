@@ -16,6 +16,22 @@ The standalone HTML edition is ready to open directly in a browser and works off
 - `data/cases.json` — the 84 original case records, with added entity annotations under `entities` and human-edited browse summaries under `cardSummary` where provided. Summaries are shown only when they still match the original problem text; case detail pages retain the original record.
 - `build.mjs` — generates a standalone HTML file from these sources using Node.js, with no external packages or dependencies. Run `node build.mjs` from this folder after changes.
 
+## Research taxonomy
+
+The two reviewed fields are stored as explicit `tags` in each case. **Industry / Sector** uses 12 broad contexts. Law, Governance & Public Safety combines the earlier Law Enforcement and Law / Governance labels; Media, Social Platforms & Advertising combines the earlier Media, Social Media and Advertising labels. Education includes student-finance and educational assessment cases.
+
+**AI Application** describes the purpose of the system, rather than its architecture. It uses seven categories:
+
+- Public safety & justice — criminal risk assessment, predictive policing, gunshot detection and police or airport-security surveillance.
+- Identity & biometric analysis — identity verification, face analysis and matching outside the public-safety context.
+- Eligibility, screening & assessment — hiring, housing, credit, welfare fraud/eligibility, healthcare risk decisions, immigration and education assessment.
+- Content creation & language assistance — generated text or images, chatbots, translation, autocomplete and summarization.
+- Content discovery & presentation — search, ranking, recommendations, ad delivery and image presentation.
+- Content moderation & safety — content removal, safety enforcement and review of prohibited ads or apps.
+- Data collection & model training — dataset development, collection and training-data governance.
+
+All 84 existing cases have one reviewed value for each of these fields. This is provisional research coding, not independent verification of the underlying claims. The original fields and narratives retain the detailed technology and use case. The AI Technology field is not an Explore or comparison criterion. Existing cached cases with unchanged narratives receive the reviewed labels; old label aliases in imports are mapped to the new categories by purpose and context. Unknown values remain Not coded if the case text does not support a category.
+
 ## Entity annotation and date guidance
 
 The `entities` object holds a `deployers` array and an `affected` array. Use stable, consistently spelled labels. A case can list multiple entities; the index counts a case once per label. Empty arrays mean not coded (including where no specific deployer is established). These are provisional annotations, not findings of legal responsibility or proven harm. Do not equate every named organization with a deployer. The original organization and population fields remain untouched.
