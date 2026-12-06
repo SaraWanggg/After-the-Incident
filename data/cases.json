@@ -28,6 +28,14 @@
         "People depicted in images"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Media, Social Platforms & Advertising"
+      ],
+      "AI Application": [
+        "Content discovery & presentation"
+      ]
     }
   },
   {
@@ -59,6 +67,14 @@
         "Housing seekers"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Housing"
+      ],
+      "AI Application": [
+        "Content discovery & presentation"
+      ]
     }
   },
   {
@@ -92,6 +108,14 @@
         "Women"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Finance"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -126,6 +150,14 @@
     "cardSummary": {
       "problem": "Recruiting AI system trained on 10 years of resume data downgraded resumes containing \"women's\" terms and downgraded women's college graduates",
       "summary": "Amazon’s recruiting AI downgraded resumes associated with women."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Employment"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -162,6 +194,14 @@
     "cardSummary": {
       "problem": "Information cocoons, clickbait, negative emotion concentration; algorithm \"feeds what you like\"",
       "summary": "Critics linked Toutiao and Weibo’s recommendations to filter bubbles, clickbait and negative content."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Media, Social Platforms & Advertising"
+      ],
+      "AI Application": [
+        "Content discovery & presentation"
+      ]
     }
   },
   {
@@ -200,6 +240,14 @@
     "cardSummary": {
       "problem": "ML risk-scoring system disproportionately flagged women, foreign background, low income, no university degree for fraud investigation",
       "summary": "Sweden’s fraud model disproportionately flagged women, migrants and people with lower incomes or education."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Public Welfare"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -239,6 +287,14 @@
     "cardSummary": {
       "problem": "Cross-agency data matching and opaque risk indicators for detecting suspected welfare, tax and benefits fraud lacked adequate privacy safeguards and created risks of socioeconomic and migration-background profiling.",
       "summary": "Critics challenged SyRI’s welfare fraud profiling over privacy safeguards and discrimination risks."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Public Welfare"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -275,6 +331,14 @@
     "cardSummary": {
       "problem": "Statistical standardization downgraded many teacher-predicted examination grades during COVID-19",
       "summary": "England’s grading algorithm downgraded many students’ predicted exam grades during COVID-19."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Education"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -307,6 +371,14 @@
         "People whose data are processed"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Content creation & language assistance"
+      ]
     }
   },
   {
@@ -343,6 +415,14 @@
     "cardSummary": {
       "problem": "Facial recognition surveillance operated with inadequate safeguards and allegedly unauthorized database searches",
       "summary": "Buenos Aires facial recognition faced concerns over inadequate safeguards and allegedly unauthorized searches."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Law, Governance & Public Safety"
+      ],
+      "AI Application": [
+        "Public safety & justice"
+      ]
     }
   },
   {
@@ -375,6 +455,14 @@
         "Benefit recipients"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Education"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -413,6 +501,14 @@
     "cardSummary": {
       "problem": "Plaintiffs alleged SafeRent Score's reliance on credit history and non-tenancy debts disproportionately disadvantaged Black and Hispanic rental applicants using housing vouchers; allegations were settled, not adjudicated.",
       "summary": "Renters alleged SafeRent’s screening scores disadvantaged Black and Hispanic applicants using housing vouchers."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Housing"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -450,6 +546,14 @@
     "cardSummary": {
       "problem": "Robert Williams, a Black man, was wrongly arrested following a false facial-recognition match and inadequate corroborating investigation; advocates also highlighted elevated misidentification risks for people of color.",
       "summary": "A false facial-recognition match contributed to the wrongful arrest of Robert Williams, a Black man."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Law, Governance & Public Safety"
+      ],
+      "AI Application": [
+        "Public safety & justice"
+      ]
     }
   },
   {
@@ -486,6 +590,14 @@
     "cardSummary": {
       "problem": "Conversational chatbot produced discriminatory and offensive remarks about sexual minorities and other marginalized groups; public controversy also included separate privacy concerns.",
       "summary": "Lee Luda’s chatbot produced discriminatory remarks about sexual minorities and other marginalized groups."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Content creation & language assistance"
+      ]
     }
   },
   {
@@ -522,6 +634,14 @@
     "cardSummary": {
       "problem": "Neural machine translation repeated occupational gender stereotypes, translating gender-neutral phrases with male doctors and female nurses.",
       "summary": "Google Translate reinforced gender stereotypes when translating gender-neutral phrases."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Content creation & language assistance"
+      ]
     }
   },
   {
@@ -561,6 +681,14 @@
     "cardSummary": {
       "problem": "Commercial face-based gender classifiers performed substantially worse on darker-skinned women than on lighter-skinned men.",
       "summary": "Commercial gender classifiers performed worse on darker-skinned women than on lighter-skinned men."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Identity & biometric analysis"
+      ]
     }
   },
   {
@@ -597,6 +725,14 @@
     "cardSummary": {
       "problem": "A widely used care-management risk score predicted medical spending rather than clinical need, disproportionately underestimating the illness burden of Black patients.",
       "summary": "A healthcare algorithm underestimated Black patients’ needs by using medical spending as a proxy."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Healthcare"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -634,6 +770,14 @@
     "cardSummary": {
       "problem": "Critics argued location-based crime prediction based on historic policing data contributed to over-policing Black and Latino communities.",
       "summary": "Critics alleged PredPol reinforced over-policing of Black and Latino communities."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Law, Governance & Public Safety"
+      ],
+      "AI Application": [
+        "Public safety & justice"
+      ]
     }
   },
   {
@@ -671,6 +815,14 @@
     "cardSummary": {
       "problem": "Public scrutiny and fairness concerns arose around ML-assisted child welfare screening and the potential to reproduce historical racial inequities in service decisions.",
       "summary": "Critics raised concerns that Oregon’s child-welfare screening algorithm could reproduce racial inequities."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Public Welfare"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -708,6 +860,14 @@
     "cardSummary": {
       "problem": "Google Photos mislabeled pictures of Black people as 'gorillas', a dehumanizing racial classification error.",
       "summary": "Google Photos mislabeled Black people as gorillas."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Content discovery & presentation"
+      ]
     }
   },
   {
@@ -748,6 +908,14 @@
     "cardSummary": {
       "problem": "Advertisers could target job, housing and credit ads by gender and age, so job ads were shown mostly to younger men and excluded women, non-binary and older users.",
       "summary": "Facebook’s ad targeting excluded women, non-binary people and older users from job opportunities."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Employment"
+      ],
+      "AI Application": [
+        "Content discovery & presentation"
+      ]
     }
   },
   {
@@ -784,6 +952,14 @@
     "cardSummary": {
       "problem": "Smart Compose assumed gender from occupation. When a user typed 'I am meeting an investor next week,' it suggested 'Do you want to meet him?'",
       "summary": "Gmail Smart Compose inferred gender from occupations and suggested stereotyped pronouns."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Content creation & language assistance"
+      ]
     }
   },
   {
@@ -821,6 +997,14 @@
     "cardSummary": {
       "problem": "Default-female voice assistants answered sexual harassment with flirtatious or deferential replies. Siri answered one sexual insult with 'I'd blush if I could.'",
       "summary": "Female-voiced assistants responded to sexual harassment with flirtatious or deferential replies."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Content creation & language assistance"
+      ]
     }
   },
   {
@@ -859,6 +1043,14 @@
     "cardSummary": {
       "problem": "AI 'undressing' sites produced non-consensual nude images, overwhelmingly of women and girls, including middle- and high-school students. The sites were visited hundreds of millions of times in a year.",
       "summary": "AI nudify websites generated non-consensual nude images of women and girls."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Content creation & language assistance"
+      ]
     }
   },
   {
@@ -891,6 +1083,14 @@
         "People of color"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Retail"
+      ],
+      "AI Application": [
+        "Identity & biometric analysis"
+      ]
     }
   },
   {
@@ -923,6 +1123,14 @@
         "People depicted in images"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Identity & biometric analysis"
+      ]
     }
   },
   {
@@ -955,6 +1163,14 @@
         "Older people"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Employment"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -986,6 +1202,14 @@
         "Job applicants"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Employment"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -1017,6 +1241,14 @@
         "Visa applicants"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Immigration"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -1048,6 +1280,14 @@
         "Teachers"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Education"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -1080,6 +1320,14 @@
         "Residents"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Law, Governance & Public Safety"
+      ],
+      "AI Application": [
+        "Public safety & justice"
+      ]
     }
   },
   {
@@ -1110,6 +1358,14 @@
         "People subject to police identification"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Law, Governance & Public Safety"
+      ],
+      "AI Application": [
+        "Public safety & justice"
+      ]
     }
   },
   {
@@ -1142,6 +1398,14 @@
         "People targeted by abusive output"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Content creation & language assistance"
+      ]
     }
   },
   {
@@ -1174,6 +1438,14 @@
         "People depicted in images"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Content creation & language assistance"
+      ]
     }
   },
   {
@@ -1206,6 +1478,14 @@
         "People whose data are processed"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Content discovery & presentation"
+      ]
     }
   },
   {
@@ -1238,6 +1518,14 @@
         "Organizations"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Data collection & model training"
+      ]
     }
   },
   {
@@ -1270,6 +1558,14 @@
         "News publishers"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Media, Social Platforms & Advertising"
+      ],
+      "AI Application": [
+        "Content creation & language assistance"
+      ]
     }
   },
   {
@@ -1301,6 +1597,14 @@
         "Platform users"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Content creation & language assistance"
+      ]
     }
   },
   {
@@ -1332,6 +1636,14 @@
         "Travelers"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Travel"
+      ],
+      "AI Application": [
+        "Content creation & language assistance"
+      ]
     }
   },
   {
@@ -1363,6 +1675,14 @@
         "People subject to biometric surveillance"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Identity & biometric analysis"
+      ]
     }
   },
   {
@@ -1394,6 +1714,14 @@
         "People subject to police identification"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Law, Governance & Public Safety"
+      ],
+      "AI Application": [
+        "Public safety & justice"
+      ]
     }
   },
   {
@@ -1426,6 +1754,14 @@
         "Illinois residents"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Media, Social Platforms & Advertising"
+      ],
+      "AI Application": [
+        "Identity & biometric analysis"
+      ]
     }
   },
   {
@@ -1462,6 +1798,14 @@
     "cardSummary": {
       "problem": "An app used a GAN to generate fake nude images of clothed women from ordinary photos; it worked only on images of women.",
       "summary": "DeepNude generated fake nude images of women without their consent."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Content creation & language assistance"
+      ]
     }
   },
   {
@@ -1496,6 +1840,14 @@
     "cardSummary": {
       "problem": "A widely used image dataset contained racist and misogynistic labels (including slurs for women) and non-consensual images.",
       "summary": "MIT’s Tiny Images dataset contained racist and misogynistic labels and non-consensual images."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Data collection & model training"
+      ]
     }
   },
   {
@@ -1530,6 +1882,14 @@
     "cardSummary": {
       "problem": "ImageNet's person subtree contained offensive, misogynistic and racist category labels applied to images of real people.",
       "summary": "ImageNet applied offensive, misogynistic and racist labels to images of people."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Data collection & model training"
+      ]
     }
   },
   {
@@ -1566,6 +1926,14 @@
     "cardSummary": {
       "problem": "Image generator reproduced gender and racial stereotypes (e.g., 'CEO' → white men; 'nurse' → women).",
       "summary": "DALL·E 2 reproduced gender and racial stereotypes in images of people."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Content creation & language assistance"
+      ]
     }
   },
   {
@@ -1602,6 +1970,14 @@
     "cardSummary": {
       "problem": "Smartphone assistants failed to recognize or help with statements like 'I was raped' or 'I am being abused'.",
       "summary": "Smartphone assistants failed to recognize or help users reporting sexual assault and abuse."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Content creation & language assistance"
+      ]
     }
   },
   {
@@ -1639,6 +2015,14 @@
     "cardSummary": {
       "problem": "Searches for common female names (e.g., Stephanie, Andrea) prompted 'did you mean' male names; male names never prompted female ones.",
       "summary": "LinkedIn suggested male alternatives when users searched for female names."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Media, Social Platforms & Advertising"
+      ],
+      "AI Application": [
+        "Content discovery & presentation"
+      ]
     }
   },
   {
@@ -1675,6 +2059,14 @@
     "cardSummary": {
       "problem": "Sexually explicit AI images of Taylor Swift spread widely; 404 Media traced them to a Telegram group exploiting Microsoft Designer.",
       "summary": "Reporting linked sexually explicit Taylor Swift deepfakes to users exploiting Microsoft Designer."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Content creation & language assistance"
+      ]
     }
   },
   {
@@ -1710,6 +2102,14 @@
     "cardSummary": {
       "problem": "Apps advertised on Instagram as able to create non-consensual nude images were available on the App Store.",
       "summary": "Apps offering non-consensual nude image generation were available on Apple’s App Store."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Content moderation & safety"
+      ]
     }
   },
   {
@@ -1745,6 +2145,14 @@
     "cardSummary": {
       "problem": "Search results surfaced sexually explicit deepfakes of real people, overwhelmingly women, and sites hosting them.",
       "summary": "Google Search surfaced sexually explicit deepfakes, overwhelmingly targeting women."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Content moderation & safety"
+      ]
     }
   },
   {
@@ -1783,6 +2191,14 @@
     "cardSummary": {
       "problem": "Thousands of ads for 'nudify' apps ran on Facebook and Instagram despite Meta's policies.",
       "summary": "Thousands of nudify app ads appeared on Facebook and Instagram despite Meta’s policies."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Media, Social Platforms & Advertising"
+      ],
+      "AI Application": [
+        "Content moderation & safety"
+      ]
     }
   },
   {
@@ -1821,6 +2237,14 @@
     "cardSummary": {
       "problem": "Grok image editing was used at scale to put real women (and reportedly minors) into bikinis/underwear without consent.",
       "summary": "Users exploited Grok to create non-consensual sexualized images of women and reportedly minors."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Content creation & language assistance"
+      ]
     }
   },
   {
@@ -1856,6 +2280,14 @@
     "cardSummary": {
       "problem": "Telegram channels mass-produced sexual deepfakes of women and girls, including students and teachers.",
       "summary": "Telegram channels mass-produced sexual deepfakes of women and girls."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Law, Governance & Public Safety"
+      ],
+      "AI Application": [
+        "Content creation & language assistance"
+      ]
     }
   },
   {
@@ -1891,6 +2323,14 @@
     "cardSummary": {
       "problem": "Victims of real and AI-generated intimate images had no federal right to fast removal from platforms.",
       "summary": "Victims lacked a federal right to rapid removal of non-consensual intimate images."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Law, Governance & Public Safety"
+      ],
+      "AI Application": [
+        "Content moderation & safety"
+      ]
     }
   },
   {
@@ -1927,6 +2367,14 @@
     "cardSummary": {
       "problem": "Instagram's automated nudity classifier removed a breast-cancer awareness post (Pink October) showing symptoms.",
       "summary": "Instagram’s nudity classifier removed a breast-cancer awareness post showing symptoms."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Media, Social Platforms & Advertising"
+      ],
+      "AI Application": [
+        "Content moderation & safety"
+      ]
     }
   },
   {
@@ -1962,6 +2410,14 @@
     "cardSummary": {
       "problem": "VioGén risk scores were accepted ~95% of the time; women rated 'no risk' or 'low risk' were later re-abused or killed.",
       "summary": "Women rated low risk by VioGén were later abused again or killed."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Law, Governance & Public Safety"
+      ],
+      "AI Application": [
+        "Public safety & justice"
+      ]
     }
   },
   {
@@ -1998,6 +2454,14 @@
     "cardSummary": {
       "problem": "CNAF's data-mining model scored single parents (mostly mothers), disabled people and low-income households as higher fraud risk.",
       "summary": "France’s benefit-fraud model assigned higher risk to single parents, disabled people and low-income households."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Public Welfare"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -2034,6 +2498,14 @@
     "cardSummary": {
       "problem": "Risk-classification model used (dual) nationality; tens of thousands of families, many with migrant backgrounds and many single mothers, falsely labelled fraudsters.",
       "summary": "Dutch nationality-based fraud scoring wrongly accused thousands of families, many with migrant backgrounds."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Public Welfare"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -2070,6 +2542,14 @@
     "cardSummary": {
       "problem": "MiDAS automatically accused ~40,000 claimants of fraud; a state review found a ~93% error rate, with quadruple penalties and wage garnishment.",
       "summary": "Michigan’s MiDAS wrongly accused benefit claimants of fraud, triggering penalties and wage garnishment."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Public Welfare"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -2106,6 +2586,14 @@
     "cardSummary": {
       "problem": "Facebook ad algorithm showed mechanic jobs mostly to men, nursery jobs mostly to women",
       "summary": "Facebook’s algorithm showed mechanic jobs mostly to men and nursery jobs mostly to women."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Employment"
+      ],
+      "AI Application": [
+        "Content discovery & presentation"
+      ]
     }
   },
   {
@@ -2143,6 +2631,14 @@
     "cardSummary": {
       "problem": "Algorithm determines aged care funding but severely underweights frailty, cognitive impairment, degenerative disease; 96-year-old blind woman deemed ineligible",
       "summary": "Critics said Australia’s aged-care algorithm underestimated frailty and disability, excluding people from support."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Public Welfare"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -2179,6 +2675,14 @@
     "cardSummary": {
       "problem": "LFR caused wrongful arrests; never voted by Parliament; no legal regulation; shoppers treated as \"human guinea pigs\" in Croydon trial",
       "summary": "London police facial recognition faced criticism over wrongful arrests and inadequate legal safeguards."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Law, Governance & Public Safety"
+      ],
+      "AI Application": [
+        "Public safety & justice"
+      ]
     }
   },
   {
@@ -2217,6 +2721,14 @@
     "cardSummary": {
       "problem": "Data-matching algorithm wrongly marked thousands of poor beneficiaries ineligible, depriving food rations. No legal framework for algorithmic accountability in India",
       "summary": "Samagra Vedika’s data matching wrongly excluded thousands of poor beneficiaries from food assistance."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Public Welfare"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -2249,6 +2761,14 @@
         "Defendants"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Law, Governance & Public Safety"
+      ],
+      "AI Application": [
+        "Public safety & justice"
+      ]
     }
   },
   {
@@ -2281,6 +2801,14 @@
         "People whose data are processed"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Technology"
+      ],
+      "AI Application": [
+        "Identity & biometric analysis"
+      ]
     }
   },
   {
@@ -2313,6 +2841,14 @@
         "Marginalized communities"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Public Welfare"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -2344,6 +2880,14 @@
         "Platform users"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Media, Social Platforms & Advertising"
+      ],
+      "AI Application": [
+        "Content discovery & presentation"
+      ]
     }
   },
   {
@@ -2375,6 +2919,14 @@
         "Benefit applicants"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Public Welfare"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -2406,6 +2958,14 @@
         "Travelers"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Law, Governance & Public Safety"
+      ],
+      "AI Application": [
+        "Public safety & justice"
+      ]
     }
   },
   {
@@ -2437,6 +2997,14 @@
         "People subject to police identification"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Law, Governance & Public Safety"
+      ],
+      "AI Application": [
+        "Public safety & justice"
+      ]
     }
   },
   {
@@ -2469,6 +3037,14 @@
         "Children"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Public Welfare"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -2501,6 +3077,14 @@
         "Defendants"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Law, Governance & Public Safety"
+      ],
+      "AI Application": [
+        "Public safety & justice"
+      ]
     }
   },
   {
@@ -2533,6 +3117,14 @@
         "Police officers"
       ],
       "coding": "Provisional; derived from existing case record"
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Law, Governance & Public Safety"
+      ],
+      "AI Application": [
+        "Public safety & justice"
+      ]
     }
   },
   {
@@ -2567,6 +3159,14 @@
     "cardSummary": {
       "problem": "Meta's ad-delivery algorithm showed job ads along gender lines (e.g., preschool teacher 93% women; mechanic 94% men).",
       "summary": "Meta’s algorithm delivered preschool-teacher and mechanic job ads along gender lines."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Employment"
+      ],
+      "AI Application": [
+        "Content discovery & presentation"
+      ]
     }
   },
   {
@@ -2601,6 +3201,14 @@
     "cardSummary": {
       "problem": "Women reported large jumps in reach after switching profile gender to male or having men repost identical content (e.g., 801 vs 10,408 views).",
       "summary": "Women reported greater LinkedIn reach after presenting as men or having men repost their content."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Media, Social Platforms & Advertising"
+      ],
+      "AI Application": [
+        "Content discovery & presentation"
+      ]
     }
   },
   {
@@ -2638,6 +3246,14 @@
     "cardSummary": {
       "problem": "Up to 60 models flag benefit fraud; 'Really Single' treats atypical living arrangements as risk, 'Model Abroad' flags ties to non-EEA countries.",
       "summary": "Danish welfare-fraud models flagged atypical living arrangements and ties to non-EEA countries."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Public Welfare"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -2671,6 +3287,14 @@
     "cardSummary": {
       "problem": "Automated data matching cut thousands from social assistance, hitting Roma, people with disabilities and women-headed households.",
       "summary": "Serbia’s automated welfare registry cut assistance, disproportionately affecting Roma, disabled people and women-headed households."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Public Welfare"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -2706,6 +3330,14 @@
     "cardSummary": {
       "problem": "A Black courier was removed after repeated failed facial-recognition checks, with no clear explanation or appeal.",
       "summary": "Uber Eats removed a Black courier after repeated failed facial-recognition checks."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Employment"
+      ],
+      "AI Application": [
+        "Identity & biometric analysis"
+      ]
     }
   },
   {
@@ -2744,6 +3376,14 @@
     "cardSummary": {
       "problem": "Citywide facial recognition produced mistaken identifications and detentions. Racial identity of most people arrested is not recorded, so critics say algorithmic racism cannot be tested. Almost half of 'fugitive' arrests were for civil child-support warrants.",
       "summary": "Smart Sampa facial recognition caused mistaken detentions; missing racial data hindered bias assessment."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Law, Governance & Public Safety"
+      ],
+      "AI Application": [
+        "Public safety & justice"
+      ]
     }
   },
   {
@@ -2782,6 +3422,14 @@
     "cardSummary": {
       "problem": "Applicant Derek Mobley alleged that automated hiring screening discriminated against applicants based on age, race and disability; allegations have not been adjudicated as proven discrimination.",
       "summary": "A job applicant alleged Workday’s AI screening discriminated based on age, race and disability."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Employment"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   },
   {
@@ -2819,6 +3467,14 @@
     "cardSummary": {
       "problem": "March 2025 amendments made Pride participation a minor offence and extended police facial recognition to all petty offences, enabling identification of march attendees. Critics said this conflicts with the EU AI Act and GDPR and targets LGBTQ+ people.",
       "summary": "Critics said Hungary’s facial-recognition law targeted Pride participants and violated EU protections."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Law, Governance & Public Safety"
+      ],
+      "AI Application": [
+        "Public safety & justice"
+      ]
     }
   },
   {
@@ -2856,6 +3512,14 @@
     "cardSummary": {
       "problem": "The Integrated Joint Operations Platform aggregates camera, checkpoint, phone and other data and flags people as suspicious. HRW's reverse-engineering found that many lawful everyday activities were treated as indicators, and that flagging was linked to arbitrary detention of Uyghurs and other Turkic Muslims.",
       "summary": "Human Rights Watch linked IJOP’s profiling of lawful activities to arbitrary detention of Turkic Muslims."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Law, Governance & Public Safety"
+      ],
+      "AI Application": [
+        "Public safety & justice"
+      ]
     }
   },
   {
@@ -2893,6 +3557,14 @@
     "cardSummary": {
       "problem": "Medicare Advantage beneficiaries and families alleged that predictive analytics were used to prematurely deny or terminate coverage for medically necessary post-acute care. These are disputed litigation allegations.",
       "summary": "Patients alleged UnitedHealthcare’s predictive system prematurely denied medically necessary post-acute care."
+    },
+    "tags": {
+      "Industry / Sector": [
+        "Healthcare"
+      ],
+      "AI Application": [
+        "Eligibility, screening & assessment"
+      ]
     }
   }
 ]
