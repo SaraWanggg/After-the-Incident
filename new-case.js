@@ -121,11 +121,14 @@ function buildApprovedCase(draft,tags,entities) {
     if(!['Changed','No Meaningful Change'].includes(draft.status))throw Error('Review and choose a change status before publishing.');
     const year=String(draft.year||'').trim();if(year&&!/^(19|20)\d{2}$/.test(year))throw Error('Use a four-digit criticism year, or leave it blank if unknown.');
     const record=Object.fromEntries(DRAFT_FIELDS.map(([k])=>[k,String(draft[k]||'').trim()]));
+    record.location=canonicalLocationText(record.location);
     record.status=draft.status;record.pathway=draft.status==='Changed'?'Critique → Change':'Critique → No Meaningful Change';record.primary=source;
     record.tags=Object.fromEntries(EDITABLE_TAGS.map(k=>[k,entityList(tags[k])]));
     record.tags.Year=year?[year]:[];record.tags['Change Status']=[draft.status];
     record.tags['Industry / Sector']=record.tags['Industry / Sector'].map(canonicalSector).filter(Boolean);
     record.tags['AI Application']=record.tags['AI Application'].map(v=>canonicalApplication(v,record)).filter(Boolean);
+    record.tags.Geography=[...new Set(record.tags.Geography.map(canonicalCountryLabel))];
+    record.tags['Criticized Theme']=[...new Set(record.tags['Criticized Theme'].map(canonicalThemeLabel))];
     record.entities={deployers:entityList(entities.deployers),affected:entityList(entities.affected),coding:'Provisional; researcher reviewed source and suggested labels'};
     return record;
 }

@@ -4,7 +4,7 @@ AI Database Tracking How Organizations Respond to AI Fairness Criticism
 
 ## Open or run the website
 
-The standalone HTML edition is ready to open directly in a browser and works offline. To edit or host the multi-file version, keep this folder intact and serve it through a web server. For example, from the folder run `python3 -m http.server 8000` and open `http://localhost:8000`. Opening the split `index.html` through `file://` may prevent the browser from loading the separate JSON file.
+`index.html` is the website entry point. Keep this folder intact and serve it through a web server. For example, from the folder run `python3 -m http.server 8000` and open `http://localhost:8000`. Opening `index.html` through `file://` may prevent the browser from loading the separate JSON file. The optional offline HTML can be generated locally with `node build.mjs`; it is not needed in the repository.
 
 ## Files
 
@@ -19,17 +19,17 @@ The standalone HTML edition is ready to open directly in a browser and works off
 
 ## Research taxonomy
 
-The two reviewed fields are stored as explicit `tags` in each case. **Industry / Sector** uses 12 broad contexts. Law, Governance & Public Safety combines the earlier Law Enforcement and Law / Governance labels; Media, Social Platforms & Advertising combines the earlier Media, Social Media and Advertising labels. Education includes student-finance and educational assessment cases.
+The two reviewed fields are stored as explicit `tags` in each case. **Industry / Sector** uses 12 broad contexts. Law & Governance combines the earlier Law Enforcement and Law / Governance labels; Media & Advertising combines the earlier Media, Social Media and Advertising labels. Education includes student-finance and educational assessment cases.
 
 **AI Application** describes the purpose of the system, rather than its architecture. It uses seven categories:
 
-- Public safety & justice — criminal risk assessment, predictive policing, gunshot detection and police or airport-security surveillance.
-- Identity & biometric analysis — identity verification, face analysis and matching outside the public-safety context.
-- Eligibility, screening & assessment — hiring, housing, credit, welfare fraud/eligibility, healthcare risk decisions, immigration and education assessment.
-- Content creation & language assistance — generated text or images, chatbots, translation, autocomplete and summarization.
-- Content discovery & presentation — search, ranking, recommendations, ad delivery and image presentation.
-- Content moderation & safety — content removal, safety enforcement and review of prohibited ads or apps.
-- Data collection & model training — dataset development, collection and training-data governance.
+- Public Safety & Justice — criminal risk assessment, predictive policing, gunshot detection and police or airport-security surveillance.
+- Identity & Biometrics — identity verification, face analysis and matching outside the public-safety context.
+- Screening & Assessment — hiring, housing, credit, welfare fraud/eligibility, healthcare risk decisions, immigration and education assessment.
+- Content Generation — generated text or images, chatbots, translation, autocomplete and summarization.
+- Content Discovery — search, ranking, recommendations, ad delivery and image presentation.
+- Content Moderation — content removal, safety enforcement and review of prohibited ads or apps.
+- Data & Training — dataset development, collection and training-data governance.
 
 All 84 existing cases have one reviewed value for each of these fields. This is provisional research coding, not independent verification of the underlying claims. The original fields and narratives retain the detailed technology and use case. The AI Technology field is not an Explore or comparison criterion. Existing cached cases with unchanged narratives receive the reviewed labels; old label aliases in imports are mapped to the new categories by purpose and context. Unknown values remain Not coded if the case text does not support a category.
 
