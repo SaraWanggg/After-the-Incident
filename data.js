@@ -1,0 +1,117 @@
+// Case data, research coding, and local state.
+const KEYS = ['Year', 'Geography', 'Industry / Sector', 'Organization Type', 'AI Application', 'Criticism Channel', 'Criticized Theme', 'Change Status', 'Response Type'];
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[x]);
+const pick = (s, rules) => rules.filter(([p]) => p.test(s || '')).map(([, v]) => v);
+const rules = (pairs) => pairs.map(([p, v]) => [new RegExp(p, 'i'), v]);
+const countryRules = rules([['United States|\\bUSA\\b', 'United States'], ['United Kingdom|\\bUK\\b', 'United Kingdom'], ['South Korea', 'South Korea'], ['Netherlands', 'Netherlands'], ['France', 'France'], ['Denmark', 'Denmark'], ['Sweden', 'Sweden'], ['Italy', 'Italy'], ['Argentina', 'Argentina'], ['Spain', 'Spain'], ['Australia', 'Australia'], ['India', 'India'], ['China', 'China'], ['Hong Kong', 'Hong Kong'], ['Canada', 'Canada'], ['Brazil', 'Brazil'], ['Serbia', 'Serbia'], ['Hungary', 'Hungary'], ['Global', 'Global']]);
+const regions = { 'United States': 'North America', Canada: 'North America', 'United Kingdom': 'Europe', Netherlands: 'Europe', France: 'Europe', Denmark: 'Europe', Sweden: 'Europe', Italy: 'Europe', Spain: 'Europe', Serbia: 'Europe', Hungary: 'Europe', 'South Korea': 'East Asia', China: 'East Asia', 'Hong Kong': 'East Asia', India: 'South Asia', Australia: 'Oceania', Argentina: 'Latin America', Brazil: 'Latin America' };
+const sector = rules([['welfare|social security|social insurance|aged care', 'Public Welfare'], ['polic|law enforcement|criminal justice|criminal sentencing|airport security', 'Law Enforcement'], ['healthcare|health allocation|insurance coverage', 'Healthcare'], ['employment|recruit|hiring|gig work|HR', 'Employment'], ['social media|social platform|feed ranking|professional networking', 'Social Media'], ['housing|tenant', 'Housing'], ['finance|credit', 'Finance'], ['education|grading', 'Education'], ['retail', 'Retail'], ['immigration', 'Immigration'], ['news', 'Media'], ['travel', 'Travel'], ['law /', 'Law / Governance'], ['advertising', 'Advertising'], ['training data|image classification', 'Technology'], ['generative AI|conversational AI|machine translation|predictive text|biometrics|search|photo storage|collaboration', 'Technology'], ['content moderation', 'Social Media']]);
+const tech = rules([['facial recognition|face recognition|facial comparison|face comparison|facial-recognition|facial verification|facial gender classification', 'Facial Recognition'], ['risk.scor|risk.profil|risk.classif|risk model|risk prediction|risk assessment|risk selection|recidivism', 'Risk Scoring'], ['recommendation|feed.ranking', 'Recommendation'], ['content moderation|nudity', 'Content Moderation'], ['generative|language model|GPT|text.to.image|GAN-based|deepfake|ChatGPT', 'Generative AI'], ['chatbot|voice assistant|conversational', 'Conversational AI'], ['ad.delivery|ad.target', 'Ad Delivery Algorithms'], ['image classif|photo tagging', 'Image Classification'], ['data.matching|eligibility data|eligibility rules', 'Automated Decision Rules'], ['predictive policing|crime forecasting', 'Predictive Policing'], ['acoustic', 'Acoustic Detection'], ['machine translation', 'Machine Translation'], ['screening/scoring|applicant.screening|recruiting', 'Applicant Screening'], ['statistical standardization|statistical value', 'Statistical Model'], ['search ranking|query.suggestion', 'Search / Ranking'], ['dataset', 'Training Dataset']]);
+const appRules = rules([['fraud|benefit controls', 'Fraud Detection'], ['hiring|recruit|applicant|resume|job screening|video.interview', 'Hiring'], ['eligib|aged care funding', 'Eligibility Assessment'], ['ad.delivery|ad.target|housing ads|job.ads', 'Ad Delivery'], ['image generation|text.to.image|deepfake|nudify|generative.*image', 'Content Generation'], ['facial recognition|facial comparison|facial verification|face recognition|facial-recognition|face comparison', 'Identity / Biometric Matching'], ['translation', 'Translation'], ['recommendation|feed.ranking', 'Content Recommendation'], ['content moderation|automated.*removal|nudity', 'Content Moderation'], ['recidivism|sentencing', 'Risk Assessment'], ['child.welfare|child protection', 'Child Welfare Screening'], ['predictive policing|crime forecasting', 'Predictive Policing'], ['chatbot|voice assistant|conversational', 'Conversational Assistance'], ['grading|examination grades', 'Grading'], ['credit limit', 'Credit Decisions'], ['gunshot|acoustic', 'Gunshot Detection'], ['tenant screening', 'Tenant Screening']]);
+const crit = rules([['users?|customers?|claimants?|affected shoppers|affected families|patients|passenger|students|job seekers|applicants|parents|survivors|creators', 'User'], ['journalists?|reporters?|media|ProPublica|New York Times|ABC News|BBC|Lighthouse Reports|404 Media|Seattle Times', 'Journalist'], ['academic|researcher|professor|prof\\b|research team|audit paper|coauthors', 'Academic'], ['Amnesty|ACLU|Global Witness|civil.rights|civil.society|advoca|NGO|rights groups|Liberties|Mozilla Foundation|EPIC', 'NGO'], ['regulator|FTC|EEOC|CNIL|Garante|DOJ|Data Protection Authority|Ofcom|Department of Justice', 'Regulator']]);
+const channel = rules([['journalis|news|media|reporting|exposé|coverage', 'News Media'], ['research paper|audit paper|benchmark audit|academic study|Science audit|JAMA.*study', 'Research Paper'], ['lawsuit|litigation|legal action|class.action|judicial review|tribunal claim|filed suit', 'Lawsuit'], ['public campaign|public backlash|public outcry|protest|petition|coalition|public criticism|viral tweet|publicly exposed', 'Public Campaign'], ['regulat.*investigat|FTC investigation|FTC complaint|IMY investigation|privacy regulator|regulatory scrutiny', 'Regulatory Investigation']]);
+const theme = rules([['gender|women|sexist|sexual minorities|sex discrimination|sex stereot', 'Gender Bias'], ['racial|race discrim|racist|skin tone|Black and Hispanic|people of color|ethnic|nationality|migrant backgrounds', 'Racial Bias'], ['privacy|personal.data|biometric.*consent|data processing|unauthorized|surveillance', 'Privacy'], ['exclusion|ineligible|denial|denied|unequal access|disadvantag|downgrad|wrongful|access to', 'Exclusion'], ['safety|harass|sexual assault|abusive|non.consensual|deepfake|offensive|misinformation|security', 'Safety'], ['discriminat|bias|disparit', 'Discrimination']]);
+const resp = rules([['updated.*model|model.*updated|revised.*model|new model|algorithm.*updated|updated the algorithm|redesign|revising the feature|rolled back', 'Model Update'], ['training data|delete.*data|dataset.*remov|associated images|data deletion', 'Data Modification'], ['blocked|restrict|disabled|paused|moratorium|prevented|guardrails|removed.*feature', 'Feature Restriction'], ['human override|supervisory review|human review|independent.*corroboration', 'Human Review'], ['policy|policies|terms|consent.*obligation|law amendment|ordinance|signed into law', 'Policy Change'], ['discontinued|withdraw|withdrew|taken offline|took.*offline|abandon|suspended|shutdown|ended.*deployment|stopped.*selection', 'System Withdrawal'], ['continued use|continued deployment|refused|did not modify|no substantive change|no verified remediation|no county comment|kept the law|maintained controls', 'No Action']]);
+const orgType = rules([['government|police|department|city council|city hall|ministry|home office|congress|national assembly|tax administration|\bCNAF\b|Försäkringskassan|\bDUO\b|\bTSA\b|Ofqual|court', 'Government'], ['Microsoft|Google|Twitter|Meta|Apple|Amazon|OpenAI|Air Canada|Zoom|LinkedIn|Scatter Lab|SafeRent|Rite Aid|Everalbum|HireVue|iTutorGroup|Clearview|YouTube|Uber|Workday|UnitedHealth|Goldman Sachs|Optum|Toutiao|Weibo|IBM|DeepNude|SoundThinking', 'Private Company'], ['MIT CSAIL|ImageNet team', 'Nonprofit']]);
+function derive(c) {
+    const loc = pick(c.location, countryRules), region = [...new Set(loc.map(x => regions[x]).filter(Boolean))];
+    const year = String(c.year ?? '').match(/(?:19|20)\d{2}/g);
+    const triggerYears = String(c.trigger ?? '').match(/(?:19|20)\d{2}/g);
+    const yr = c.id === 'PAI-004' ? '2018' : triggerYears?.[0] || year?.[0];
+    const t = pick(c.problem + ' ' + c.domain, theme);
+    if (t.length > 1 && t.includes('Discrimination'))
+        t.splice(t.indexOf('Discrimination'), 1);
+    const owner = c.org?.split(';')[0] || '';
+    const mapped = { 'Year': yr ? [yr] : [], 'Geography': loc, 'Country': loc, 'Region': region, 'Industry / Sector': pick(c.domain, sector).slice(0, 1), 'Organization Type': pick(owner, orgType).slice(0, 1), 'AI Technology': pick(c.tech + ' ' + c.domain, tech).slice(0, 1), 'AI Application': c.id === 'PAI-001' ? ['Image Cropping'] : pick(c.tech + ' ' + c.problem + ' ' + c.domain, appRules).slice(0, 1), 'Critic Type': pick(c.actors, crit), 'Criticism Channel': c.id === 'PAI-001' ? ['Public Criticism'] : pick(c.trigger, channel), 'Criticized Theme': t, 'Change Status': [c.status], 'Response Type': pick(c.response + (c.status === 'Changed' ? ' ' + c.changed + ' ' + c.process : ''), resp) };
+    const grounded = { 'PAI-058': { 'AI Technology': ['Risk Scoring'], 'Criticized Theme': ['Gender Bias', 'Discrimination'], 'Criticism Channel': ['Lawsuit'], 'Response Type': ['Model Update', 'Data Modification', 'Policy Change'] }, 'DAI-017': { 'AI Technology': ['Risk Scoring'], 'Criticized Theme': ['Discrimination'], 'Response Type': ['No Action'] }, 'PAI-060': { 'Response Type': ['System Withdrawal', 'Human Review'] } };
+    return { ...mapped, ...grounded[c.id], ...(REVIEWED_THEMES[c.id] ? { 'Criticized Theme': REVIEWED_THEMES[c.id] } : {}) };
+}
+// Reviewed against the original case narratives; tags describe the criticism, not proven causation.
+const REVIEWED_THEMES = {
+    'PAI-005': ['Information Quality'],
+    'PAI-017': ['Racial Bias', 'Exclusion'],
+    'PAI-026': ['Privacy'],
+    'PAI-030': ['Transparency & Accountability'],
+    'PAI-036': ['Privacy'],
+    'PAI-037': ['Accuracy & Reliability', 'Information Quality'],
+    'PAI-039': ['Accuracy & Reliability'],
+    'PAI-047': ['Safety'],
+    'PAI-048': ['Gender Bias'],
+    'PAI-056': ['Exclusion', 'Accuracy & Reliability'],
+    'PAI-060': ['Accuracy & Reliability', 'Transparency & Accountability'],
+    'DAI-005': ['Racial Bias'],
+    'DAI-008': ['User Autonomy'],
+    'DAI-009': ['Discrimination'],
+    'DAI-013': ['Transparency & Accountability'],
+    'DAI-014': ['Accuracy & Reliability', 'Transparency & Accountability'],
+    'DAI-019': ['Racial Bias', 'Exclusion', 'Transparency & Accountability'],
+    'DAI-024': ['Exclusion']
+};
+const ENTITY_KEYS = ['AI Deployers', 'Affected Parties'];
+const ENTITY_FIELD = { 'AI Deployers': 'deployers', 'Affected Parties': 'affected' };
+let geographyMode = 'scope', sortMode = 'newest', viewMode = 'table', originalById = {};
+let data = [], byId = {}, selected = new Set(JSON.parse(localStorage.getItem('pai-selection') || '[]')), filters = {}, minYear = '', maxYear = '', query = '', page = 1, criteria = {}, yearTolerance = 0, anchor = '', searched = false, selectionView = false, compareFilters = {}, candidateLimit = 12;
+const PAGE = 16, vals = (c, k) => ENTITY_KEYS.includes(k) ? c.entities?.[ENTITY_FIELD[k]] || [] : c.tags[k] || [], show = (c, k) => vals(c, k).join('; ') || 'Not coded';
+function install(rows) {
+    data = rows.filter(c => c.id && c.title && ['Changed', 'No Meaningful Change'].includes(c.status)).map(raw => {
+        const c = { ...raw };
+        if (c.id === 'PAI-001')
+            c.title = c.title.replace(/Twitter\s*\/\s*X\b/gi, 'Twitter');
+        const derived = derive(c), old = c.tags || {}, tags = { ...derived, ...old };
+        // Keep prior annotations for compatibility; only the consolidated keys are displayed.
+        for (const k of KEYS) {
+            tags[k] = k === 'Change Status' ? [c.status] : k === 'Criticized Theme' && REVIEWED_THEMES[c.id] && (!old[k]?.length || old[k].every(v => v === 'Not coded')) ? derived[k] : Array.isArray(old[k]) ? old[k] : derived[k];
+        }
+        if (!Array.isArray(old.Geography))
+            tags.Geography = Array.isArray(old.Country) ? old.Country : derived.Geography;
+        tags.Geography = [...new Set((tags.Geography || []).filter(v => v && v !== 'Not coded'))];
+        // Worldwide scope is not a geographic region. Never infer a region from headquarters.
+        tags.Region = [...new Set([...tags.Geography.map(v => regions[v]), ...(Array.isArray(old.Region) ? old.Region : [])].filter(v => v && v !== 'Global' && v !== 'Not coded'))];
+        if (tags.Geography.length === 1 && tags.Geography[0] === 'Global')
+            tags.Region = [];
+        if (c.id === 'PAI-001') {
+            tags.Geography = ['Global'];
+            tags.Region = [];
+            if (!tags['AI Application']?.length)
+                tags['AI Application'] = derived['AI Application'];
+            if (!tags['Criticism Channel']?.length)
+                tags['Criticism Channel'] = derived['Criticism Channel'];
+        }
+        return { ...c, tags, entities: normalizeEntities(c) };
+    });
+    byId = Object.fromEntries(data.map(c => [c.id, c]));
+    selected = new Set([...selected].filter(id => byId[id]));
+    persist();
+}
+// Entity roles are kept separate from the legacy Organization(s) field.
+function entityList(value) {
+    if (!Array.isArray(value)) return [];
+    const labels = new Map();
+    for (const item of value) {
+        if (typeof item !== 'string') continue;
+        const label = item.trim();
+        const key = label.toLocaleLowerCase();
+        if (label && key !== 'not coded' && !labels.has(key)) labels.set(key, label);
+    }
+    return [...labels.values()];
+}
+function normalizeEntities(c) {
+    const base = originalById[c.id];
+    const fallback = base && base.org === c.org && base.population === c.population ? base.entities : null;
+    const proposed = c.entities || fallback || {};
+    return { deployers: entityList(proposed.deployers), affected: entityList(proposed.affected), coding: proposed.coding || 'Entity coding not supplied' };
+}
+function entityIndex(key) {
+    const map = new Map();
+    data.forEach(c => vals(c, key).forEach(label => {
+        const normalized = label.toLocaleLowerCase();
+        const item = map.get(normalized) || { label, ids: [] };
+        item.ids.push(c.id);
+        map.set(normalized, item);
+    }));
+    return [...map.values()].sort((a, b) => a.label.localeCompare(b.label));
+}
+function entityText(c, key) { return vals(c, key).join('; ') || 'Not coded'; }
+function regionValues(c) { return c.tags.Region || []; }
+function geoDisplay(c) { return show(c, 'Geography') + ' (' + (regionValues(c).length ? 'region: ' + regionValues(c).join('; ') : 'no specific region coded') + ')'; }
+function persist() { localStorage.setItem('pai-selection', JSON.stringify([...selected])); }

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>After the Incident</title>
+    <meta name="description" content="Browse cases of AI fairness criticism and compare how organizations responded.">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="#/" class="brand">
+        <span class="logo" aria-hidden="true">↔</span>
+        <span>After the <strong>Incident</strong></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#/">Home</a>
+        <a href="#/explore">Explore cases</a>
+        <a href="#/compare">Compare cases <span id="navcount" class="count">0</span></a>
+        <a href="#/entities">Entities</a>
+        <a href="#/about">Methodology</a>
+      </nav>
+    </header>
+    <main id="app" aria-live="polite">
+      <div class="loading">Loading case records…</div>
+    </main>
+    <div id="selectionbar" class="selectionbar" hidden></div>
+    <script defer src="data.js"></script>
+    <script defer src="views.js"></script>
+    <script defer src="app.js"></script>
+  </body>
+</html>
