@@ -120,7 +120,7 @@ const ENTITY_KEYS = ['AI Deployers', 'Affected Parties'];
 const ENTITY_FIELD = { 'AI Deployers': 'deployers', 'Affected Parties': 'affected' };
 let geographyMode = 'scope', sortMode = 'newest', viewMode = 'table', originalById = {};
 let data = [], byId = {}, selected = new Set(JSON.parse(localStorage.getItem('pai-selection') || '[]')), filters = {}, minYear = '', maxYear = '', query = '', page = 1, criteria = {}, yearTolerance = 0, anchor = '', searched = false, selectionView = false, compareFilters = {}, candidateLimit = 12;
-const PAGE = 16, vals = (c, k) => ENTITY_KEYS.includes(k) ? c.entities?.[ENTITY_FIELD[k]] || [] : c.tags[k] || [], show = (c, k) => vals(c, k).join('; ') || 'Not coded';
+const PAGE = 16, vals = (c, k) => ENTITY_KEYS.includes(k) ? c.entityCategories?.[ENTITY_FIELD[k]] || [] : c.tags[k] || [], show = (c, k) => vals(c, k).join('; ') || 'Not coded';
 function canonicalLocationText(value) {return typeof value === 'string' ? value.replace(/\b(?:Mainland\s+)?China\b/gi, 'Mainland China') : value;}
 function canonicalCountryLabel(value) {return /^(?:mainland\s+)?china$/i.test(String(value).trim()) ? 'Mainland China' : value;}
 function canonicalThemeLabel(value) {return String(value).trim().toLowerCase() === 'discrimination' ? 'Other Discrimination' : value;}
@@ -153,7 +153,8 @@ function install(rows) {
             if (!tags['Criticism Channel']?.length)
                 tags['Criticism Channel'] = derived['Criticism Channel'];
         }
-        return { ...c, tags, entities: normalizeEntities(c) };
+        const entities = normalizeEntities(c);
+        return { ...c, tags, entities, entityCategories: normalizeEntityCategories(c,entities) };
     });
     byId = Object.fromEntries(data.map(c => [c.id, c]));
     selected = new Set([...selected].filter(id => byId[id]));
@@ -178,14 +179,15 @@ function normalizeEntities(c) {
     return { deployers: entityList(proposed.deployers), affected: entityList(proposed.affected), coding: proposed.coding || 'Entity coding not supplied' };
 }
 function entityIndex(key) {
-    const map = new Map();
-    data.forEach(c => vals(c, key).forEach(label => {
-        const normalized = label.toLocaleLowerCase();
-        const item = map.get(normalized) || { label, ids: [] };
-        item.ids.push(c.id);
-        map.set(normalized, item);
-    }));
-    return [...map.values()].sort((a, b) => a.label.localeCompare(b.label));
+    return ENTITY_GROUPS[key].map(label=>({label,ids:[...new Set(data.filter(c=>vals(c,key).includes(label)).map(c=>c.id))]}));
+}
+function entityRawValues(c,key){return c.entities?.[ENTITY_FIELD[key]]||[];}
+function entityRawText(c,key){return entityRawValues(c,key).join('; ')||'Not recorded';}
+function entityReviewNotes(c,key){return c.entityCategories?.review?.[ENTITY_FIELD[key]]||[];}
+function originalEntityIndex(key){
+    const map=new Map();
+    data.forEach(c=>entityRawValues(c,key).forEach(label=>{const normalized=labelKey(label);if(!map.has(normalized))map.set(normalized,label);}));
+    return [...map.values()].sort((a,b)=>a.localeCompare(b));
 }
 function entityText(c, key) { return vals(c, key).join('; ') || 'Not coded'; }
 function regionValues(c) { return c.tags.Region || []; }

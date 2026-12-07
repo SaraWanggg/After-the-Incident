@@ -11,6 +11,7 @@ AI Database Tracking How Organizations Respond to AI Fairness Criticism
 - `index.html` — page shell and navigation.
 - `styles.css` — layout, typography, cards, tables and responsive styles.
 - `data.js` — case normalization, research tags, entity coding and shared state.
+- `entity-categories.js` — broad entity categories, reviewed mappings and manual-review rules.
 - `views.js` — browse, detail, entity index, and comparison views.
 - `new-case.js` — source reading, case drafts, tag suggestions, review, and authenticated shared-database publishing.
 - `app.js` — navigation, event handlers, import/export and initialization.
@@ -35,7 +36,11 @@ All 84 existing cases have one reviewed value for each of these fields. This is 
 
 ## Entity annotation and date guidance
 
-The `entities` object holds a `deployers` array and an `affected` array. Use stable, consistently spelled labels. A case can list multiple entities; the index counts a case once per label. Empty arrays mean not coded (including where no specific deployer is established). These are provisional annotations, not findings of legal responsibility or proven harm. Do not equate every named organization with a deployer. The original organization and population fields remain untouched.
+The `entities` object preserves the original deployer and affected-party labels. A separate `entityCategories` object stores the broad categories and any manual-review notes. A case may belong to multiple categories; each filter and index count includes a case at most once per category. Counts across categories can overlap. Empty category arrays mean not coded; ambiguous or missing assignments are flagged for review. These are provisional annotations, not findings of legal responsibility or proven harm. Do not equate every named organization with a deployer.
+
+Affected Parties: Racial & Ethnic Groups; Gender & Sexual Identity; Age Groups; Vulnerable Groups; Applicants & Beneficiaries; Consumers & Users; Workers & Professionals; General Public.
+
+AI Deployers: Technology Companies; Government Agencies; Law Enforcement & Justice; Healthcare & Insurance; Educational Institutions; Other Businesses.
 
 Example:
 
@@ -47,9 +52,9 @@ Example:
 }
 ```
 
-Year sorting uses the provisional criticism year rather than an independently verified incident date; missing dates and missing entity labels sort last. Entity sorting uses the first label alphabetically for multi-entity records. Historical Twitter and X names are kept separate; Meta/Facebook labels are consolidated as Meta for entity filtering, without changing original titles.
+Year sorting uses the provisional criticism year rather than an independently verified incident date; missing dates and missing entity categories sort last. Entity sorting uses the first broad category alphabetically for multi-category records. Historical names remain in case details, and searches can still find original labels. CSV comparison exports include both original labels and broad categories, plus review notes.
 
-JSON imports may include the same `entities` object; master-workbook CSV imports can optionally include `AI Deployers` and `Affected Parties` columns with semicolon-separated labels. Newly imported records without entity labels remain uncoded until reviewed. Bulk imports are stored locally in the browser, not written to the source JSON file; shared IDs are authoritative and cannot be overwritten by a local import.
+JSON imports may include `entities` and `entityCategories`; CSV imports can optionally include `AI Deployers` and `Affected Parties` columns with semicolon-separated original labels. When categories are absent, the reviewed mapping suggests them; unfamiliar labels are flagged, not guessed. New-case drafts allow editors to refresh suggested categories after editing original names, select multiple categories and edit review notes. Bulk imports are stored locally in the browser, not written to the source JSON file; shared IDs are authoritative and cannot be overwritten by a local import.
 
 ## Add a case to the shared database
 
