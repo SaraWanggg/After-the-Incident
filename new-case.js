@@ -5,7 +5,7 @@ const SHARED_BRANCH = 'main';
 const SHARED_PATH = 'data/cases.json';
 const SHARED_API = `https://api.github.com/repos/${SHARED_REPO}/contents/${SHARED_PATH}`;
 const SHARED_RAW = `https://raw.githubusercontent.com/${SHARED_REPO}/${SHARED_BRANCH}/${SHARED_PATH}`;
-let sharedRows = [], localRows = [], sharedNotice='', caseDraft = {}, draftTags = {}, draftEntities = {deployers:[],affected:[]}, draftCategoryState=null, draftEntitySignature='', sourceText='', sourceTitle='', draftNeighbors=[], publishing=false;
+let sheetRows = [], sharedRows = [], localRows = [], sharedNotice='', caseDraft = {}, draftTags = {}, draftEntities = {deployers:[],affected:[]}, draftCategoryState=null, draftEntitySignature='', sourceText='', sourceTitle='', draftNeighbors=[], publishing=false;
 const DRAFT_FIELDS = [
     ['title','Case title','input'],['org','Organization(s)','input'],['year','Year of criticism','input'],['location','Country / region','input'],
     ['domain','Sector / domain description','input'],['tech','AI system / technology','textarea'],['problem','What was criticized?','textarea'],
@@ -151,8 +151,34 @@ function utf8ToBase64(text){const bytes=new TextEncoder().encode(text);let binar
 function base64ToUtf8(text){return new TextDecoder().decode(Uint8Array.from(atob(text.replace(/\s/g,'')),x=>x.charCodeAt(0)));}
 function validateSharedRows(rows){if(!Array.isArray(rows)||rows.some(c=>!c||typeof c.id!=='string'||typeof c.title!=='string')||new Set(rows.map(c=>c.id)).size!==rows.length)throw Error('The shared file has invalid or duplicate case IDs. No changes were made.');return rows;}
 function nextCaseId(rows,status){const prefix=status==='Changed'?'PAI-':'DAI-';const used=new Set(rows.map(c=>c.id));let n=Math.max(0,...rows.filter(c=>new RegExp('^'+prefix+'\\d+$').test(c.id)).map(c=>Number(c.id.slice(prefix.length))))+1;let id;do{id=prefix+String(n++).padStart(3,'0');}while(used.has(id));return id;}
-async function readSharedDatabase(fetcher=fetch){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);try{const response=await fetcher(SHARED_RAW+`?refresh=${Date.now()}`,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});if(!response.ok)throw Error('Unable to refresh the shared case database.');return validateSharedRows(await response.json());}finally{clearTimeout(timer);}}
-function applySharedRows(rows){sharedRows=validateSharedRows(rows);originalById=Object.fromEntries(sharedRows.map(c=>[c.id,c]));const ids=new Set(sharedRows.map(c=>c.id));localRows=localRows.filter(c=>!ids.has(c.id));install([...sharedRows,...localRows]);}
+async function readSheetDatabase(fetcher=fetch) {
+    const response=await fetcher('/api/cases',{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(25000)});
+    if(!response.ok)throw Error('Sheets sync is unavailable. Keeping the last loaded cases.');
+    const payload=await response.json();
+    validateSharedRows(payload.cases);
+    sheetRows=payload.cases.filter(c=>c.source==='google-sheets');
+    sharedNotice=payload.stale?'Sheets refresh failed; showing the last successful sync.':`Google Sheets synced: ${sheetRows.length} cases.`;
+    return payload;
+}
+async function readSharedDatabase(fetcher=fetch) {
+    let rows=sharedRows;
+    try {
+        const response=await fetcher(SHARED_RAW+`?refresh=${Date.now()}`,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)});
+        if(response.ok)rows=validateSharedRows(await response.json());
+    } catch { /* Keep the current GitHub snapshot. */ }
+    try { const payload=await readSheetDatabase(fetcher); if(!rows.length)rows=payload.cases; }
+    catch { sharedNotice='Sheets sync unavailable; showing the last loaded cases or deployed snapshot.'; }
+    return rows;
+}
+function applySharedRows(rows){
+    const merged=new Map(validateSharedRows(rows).filter(c=>c.source!=='google-sheets').map(c=>[c.id.trim().toUpperCase(),{...c,id:c.id.trim().toUpperCase()}]));
+    sheetRows.forEach(c=>merged.set(c.id,c));
+    sharedRows=[...merged.values()];
+    originalById=Object.fromEntries(sharedRows.map(c=>[c.id,c]));
+    const ids=new Set(sharedRows.map(c=>c.id));
+    localRows=localRows.filter(c=>!ids.has(String(c.id).trim().toUpperCase()));
+    install([...sharedRows,...localRows]);
+}
 async function appendSharedCase(record,token,fetcher=fetch) {
     if(!token)throw Error('Enter your GitHub repository access token.');
     const headers={Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
@@ -161,7 +187,11 @@ async function appendSharedCase(record,token,fetcher=fetch) {
     const current=await get.json();if(current.type!=='file'||current.encoding!=='base64'||!current.sha||!current.content)throw Error('GitHub did not return an editable case file. No changes were made.');
     const rows=validateSharedRows(JSON.parse(base64ToUtf8(current.content)));
     if(rows.some(c=>String(c.title).trim().toLowerCase()===record.title.toLowerCase()&&urlKey(c.primary)===urlKey(record.primary)))throw Error('A case with the same title and source already exists. No duplicate was added.');
-    const stored={...record,id:nextCaseId(rows,record.status)};const updated=[...rows,stored];
+    const live=await readSheetDatabase(fetcher);
+    if(live.stale)throw Error('Refresh Google Sheets successfully before assigning a new case ID.');
+    const reserved=[...rows,...live.cases];
+    if(live.cases.some(c=>String(c.title).trim().toLowerCase()===record.title.toLowerCase()&&urlKey(c.primary)===urlKey(record.primary)))throw Error('This case already exists in Google Sheets.');
+    const stored={...record,id:nextCaseId(reserved,record.status)};const updated=[...rows,stored];
     const put=await fetcher(SHARED_API,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',body:JSON.stringify({message:`Add research case ${stored.id}`,branch:SHARED_BRANCH,sha:current.sha,content:utf8ToBase64(JSON.stringify(updated,null,2)+'\n')})});
     if(!put.ok)throw Error(put.status===409||put.status===422?'The file changed or could not be updated. Refresh and review the latest database before retrying; no overwrite was attempted.':put.status===401||put.status===403?'GitHub rejected write access. Check Contents: read/write and repository access.':`GitHub did not confirm the save (${put.status}). Refresh before retrying.`);
     const result=await put.json();if(!result.commit?.sha)throw Error('GitHub did not confirm a commit. Refresh the database before retrying.');return {record:stored,rows:updated,sha:result.commit.sha};
@@ -180,7 +210,7 @@ async function handleNewCaseAction(action){
     if(action==='suggest-draft-tags'){captureDraft();const result=suggestedTags(caseDraft);draftTags=result.tags;draftNeighbors=result.neighbors;render();return true;}
     if(action==='suggest-entity-categories'){captureDraft();refreshDraftEntityCategories();render();return true;}
     if(action==='clear-draft'){caseDraft={};draftTags={};draftEntities={deployers:[],affected:[]};draftCategoryState=null;draftEntitySignature='';sourceTitle='';sourceText='';draftNeighbors=[];render();return true;}
-    if(action==='refresh-shared'){captureDraft();try{applySharedRows(await readSharedDatabase());sharedNotice=`Shared database refreshed: ${sharedRows.length} published cases.`;render();}catch(err){feedback('#shared-notice',err.message,true);}return true;}
+    if(action==='refresh-shared'){captureDraft();try{applySharedRows(await readSharedDatabase());render();}catch(err){feedback('#shared-notice',err.message,true);}return true;}
     if(action==='publish-case'){
         if(publishing)return true;
         captureDraft();const tokenField=$('#github-token'),confirm=$('#draft-confirm');

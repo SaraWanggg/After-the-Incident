@@ -127,6 +127,15 @@ function canonicalThemeLabel(value) {return String(value).trim().toLowerCase() =
 function install(rows) {
     data = rows.filter(c => c.id && c.title && ['Changed', 'No Meaningful Change'].includes(c.status)).map(raw => {
         const c = { ...raw };
+        // Sheets records carry only explicit or safely retained annotations.
+        // Do not apply text inference or ID-specific overrides to new/reassigned IDs.
+        if (c.source === 'google-sheets') {
+            const tags = {...c.tags};
+            for (const k of KEYS) if (!Array.isArray(tags[k])) tags[k]=[];
+            tags['Change Status']=[c.status];
+            const entities=normalizeEntities(c);
+            return {...c,tags,entities,entityCategories:normalizeEntityCategories(c,entities)};
+        }
         if (typeof c.location === 'string') c.location = canonicalLocationText(c.location);
         if (c.id === 'PAI-001')
             c.title = c.title.replace(/Twitter\s*\/\s*X\b/gi, 'Twitter');

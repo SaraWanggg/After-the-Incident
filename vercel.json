@@ -1,0 +1,5 @@
+{
+ "buildCommand": "node build-web.mjs",
+ "outputDirectory": "dist",
+ "functions": {"api/cases.mjs": {"includeFiles": "data/cases.json", "maxDuration": 30}}
+}

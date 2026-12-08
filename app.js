@@ -227,16 +227,30 @@ async function initialize() {
         const embedded = document.getElementById('case-snapshot');
         let rows = embedded ? JSON.parse(embedded.textContent) : await fetch('data/cases.json',{cache:'no-store'}).then(r => { if (!r.ok)
             throw Error('Unable to read cases.json'); return r.json(); });
-        if(!embedded && location.protocol==='https:' && !['localhost','127.0.0.1'].includes(location.hostname)){
-            try{rows=await readSharedDatabase();sharedNotice='Loaded the latest shared database from GitHub.';}catch{sharedNotice='Showing the deployed snapshot; refresh the shared database to try again.';}
-        }
         const stored = localStorage.getItem('pai-data');
         try{localRows=stored?JSON.parse(stored):[];if(!Array.isArray(localRows))localRows=[];}catch{localRows=[];}
         applySharedRows(rows);
         render();
+        if(!embedded && /^https?:$/.test(location.protocol)) {
+            await refreshLiveCases();
+            setInterval(refreshLiveCases,30000);
+            document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLiveCases();});
+        }
     }
     catch (err) {
         $('#app').innerHTML = '<div class="empty">Unable to load database. ' + esc(err.message) + '<p class="small">For the split source version, serve this folder from a local or hosted web server; alternatively open the standalone HTML.</p></div>';
     }
+}
+let refreshingCases=false, lastGithubRead=0;
+async function refreshLiveCases() {
+    if(refreshingCases || document.hidden || publishing)return;
+    refreshingCases=true;
+    try {
+        if(Date.now()-lastGithubRead>=300000){applySharedRows(await readSharedDatabase());lastGithubRead=Date.now();}
+        else {await readSheetDatabase();applySharedRows(sharedRows);}
+        // Preserve unsaved drafts, typing focus, and scroll while background sync runs.
+        if(location.hash!=='#/add' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))render();
+    } catch {sharedNotice='Sheets sync unavailable; showing the last loaded cases.';}
+    finally {refreshingCases=false;}
 }
 initialize();

@@ -2,6 +2,10 @@
 
 AI Database Tracking How Organizations Respond to AI Fairness Criticism
 
+## Google Sheets synchronization
+
+The hosted version now supports server-side read-only Sheets sync. Follow [GOOGLE_SHEETS_SETUP.md](GOOGLE_SHEETS_SETUP.md) for credentials, deployment, verification, and cache limitations. The existing local drafting/GitHub publishing flow remains; publishing now checks Sheets IDs first. The older architecture notes below describe the original snapshot edition.
+
 ## Open or run the website
 
 `index.html` is the website entry point. Keep this folder intact and serve it through a web server. For example, from the folder run `python3 -m http.server 8000` and open `http://localhost:8000`. Opening `index.html` through `file://` may prevent the browser from loading the separate JSON file. The optional offline HTML can be generated locally with `node build.mjs`; it is not needed in the repository.
@@ -68,4 +72,4 @@ The workflow is intended for trusted research collaborators. Do not publish conf
 
 ## Source reconciliation
 
-The supplied workbook and the previous website each contain the same 84 IDs. Two IDs identify different cases: DAI-021 (Workday on the website / Uganda NIRA in the workbook) and DAI-024 (UnitedHealthcare on the website / Iranian police in the workbook). This source package preserves the website versions and does not silently replace them. Reconcile those IDs before importing the workbook wholesale. The workbook itself has not been modified.
+The live Sheet check for this integration found 84 unique IDs. The previous note about conflicting identities for DAI-021 and DAI-024 is historical: the current Sheet contains Workday and UnitedHealthcare respectively. Sheets is authoritative for matching IDs; reviewed annotations are retained only when their supporting evidence fields are unchanged. No source Sheet cells were modified.
