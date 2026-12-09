@@ -133,6 +133,9 @@ function install(rows) {
             const tags = {...c.tags};
             for (const k of KEYS) if (!Array.isArray(tags[k])) tags[k]=[];
             tags['Change Status']=[c.status];
+            tags.Geography = [...new Set((tags.Geography || []).map(canonicalCountryLabel))];
+            tags.Region = tags.Geography.includes('Global') ? [] :
+                [...new Set([...tags.Geography.map(place=>regions[place]), ...(tags.Region || [])].filter(region=>region && region!=='Global'))];
             const entities=normalizeEntities(c);
             return {...c,tags,entities,entityCategories:normalizeEntityCategories(c,entities)};
         }
