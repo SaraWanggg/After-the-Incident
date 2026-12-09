@@ -7,6 +7,27 @@ import {FIELDS,TAGS,SCOPE,TTL,assertion,parseTabs,mergeCases,createCaseService,c
 const headers=Object.keys(FIELDS);
 const row=(id,title='New case')=>headers.map(h=>({'Case ID':id,'Case Title':title,'Primary Source':'https://example.com/source','Original Problem':'Original description','Year':'2026'}[h]||''));
 const ranges=()=>[{values:[headers,row('PAI-061')]},{values:[headers,row('DAI-025')]}];
+const codingRange=()=>({values:[
+ ['Case ID','Case Title','Year','Geography','Industry / Sector','Organization Type','AI Application','Criticism Channel','Criticized Theme','Change Status','Response Type','AI Deployers','Affected Parties'],
+ [' pai-061 ','Old title','2020','Italy','Employment','Private Company','Screening & Assessment','Lawsuit','Other Discrimination','Changed','System Withdrawal','Technology Companies','Workers & Professionals; Workers & Professionals'],
+ ['PAI-062','Earnest','2025','United States','Finance','Private Company','Screening & Assessment','Regulatory Investigation','Racial Bias','Changed','Policy Change','Other Businesses','Applicants & Beneficiaries'],
+]});
+test('Case Tags joins by ID and populates filters and comparison fields for PAI-061 and PAI-062',()=>{
+ const r=ranges();
+ r[0].values.push(row('PAI-062','Earnest entry'),row('PAI-063').map((value,i)=>headers[i]==='Country / Region'?'Italy':value));
+ const cases=mergeCases([],parseTabs([...r,codingRange()]));
+ const [deliveroo,earnest,uncoded]=cases;
+ assert.equal(deliveroo.title,'New case');
+ assert.equal(deliveroo.problem,'Original description');
+ assert.deepEqual(deliveroo.tags.Geography,['Italy']);
+ assert.deepEqual(deliveroo.entityCategories.affected,['Workers & Professionals']);
+ assert.deepEqual(deliveroo.entityCategories.deployers,['Technology Companies']);
+ assert.deepEqual(earnest.tags.Geography,['United States']);
+ assert.deepEqual(earnest.tags['Response Type'],['Policy Change']);
+ assert.deepEqual(earnest.entityCategories.deployers,['Other Businesses']);
+ assert.deepEqual(earnest.entityCategories.affected,['Applicants & Beneficiaries']);
+ assert.deepEqual(uncoded.tags.Geography,['Italy']);
+});
 test('both tabs, exact narratives/links, case IDs, no invented tags',()=>{
  const cases=parseTabs(ranges()); assert.equal(cases.length,2);assert.equal(cases[1].status,'No Meaningful Change');
  assert.equal(cases[0].problem,'Original description');assert.equal(cases[0].primary,'https://example.com/source');
@@ -49,10 +70,10 @@ test('signed JWT uses read-only scope and valid RSA signature; Sheets only uses 
  assert.ok(createVerify('RSA-SHA256').update(header+'.'+payload).verify(publicKey,signature,'base64url'));
  let requests=[];
  const read=createGoogleReader({GOOGLE_SERVICE_ACCOUNT_EMAIL:'test@example.com',GOOGLE_PRIVATE_KEY:key},async(url,options)=>{
-  requests.push({url:String(url),options});return {ok:true,json:async()=>String(url).includes('/token')?{access_token:'secret-token',expires_in:3600}:{valueRanges:ranges()}};
+  requests.push({url:String(url),options});return {ok:true,json:async()=>String(url).includes('/token')?{access_token:'secret-token',expires_in:3600}:{valueRanges:[...ranges(),codingRange()]}};
  });
  await read();await read();assert.equal(requests.length,3);
- assert.equal(requests[1].options.method,undefined);assert.equal(new URL(requests[1].url).searchParams.getAll('ranges').length,2);
+ assert.equal(requests[1].options.method,undefined);assert.equal(new URL(requests[1].url).searchParams.getAll('ranges')[2],"'Case Tags'!A:M");
 });
 test('browser shared state updates Explore/Compare and protects Sheets tags and duplicate IDs',async()=>{
  const context=vm.createContext({console,localStorage:{getItem:()=>null,setItem:()=>{}},document:{querySelector:()=>null},URL,TextEncoder,TextDecoder,AbortSignal,setTimeout,clearTimeout});
