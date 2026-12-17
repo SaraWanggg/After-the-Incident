@@ -434,6 +434,69 @@ def _(dimensions, mo, profiles):
     return
 
 
+
+@app.cell
+def _(cases, mo):
+    mo.md("""
+    ## Semantic similarity of cases
+
+    Each case is encoded with a sentence-transformers model from five text fields: **Case Title**, **Trigger / Intervention**, **Domain**, **Country / Region**, and **Initiating Actor(s)**. The cosine similarity between two cases' embeddings rates how alike they are across all five fields together, in one number. The recorded outcome (Change vs. No Meaningful Change) is shown for context but is withheld from the similarity score. The model weights are downloaded on first use.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md("### Embeddings and cosine similarity")
+    model_name = mo.ui.dropdown(options=["all-MiniLM-L6-v2", "all-mpnet-base-v2", "paraphrase-multilingual-MiniLM-L12-v2"], value="all-MiniLM-L6-v2", label="Embedding model")
+    model_name
+
+
+@app.cell
+def _(cases, model_name, pd):
+    from sentence_transformers import SentenceTransformer
+    embed_fields = ["Case Title", "Trigger / Intervention", "Domain", "Country / Region", "Initiating Actor(s)"]
+    model = SentenceTransformer(model_name.value)
+    texts = cases[embed_fields].apply(lambda row: " | ".join(str(x).strip() for x in row if str(x).strip()), axis=1)
+    texts = [t or "(unspecified)" for t in texts]
+    embeddings = model.encode(texts, normalize_embeddings=True, show_progress_bar=False)
+    return embed_fields, embeddings, texts
+
+
+@app.cell
+def _(cases, embeddings, pd):
+    sim_matrix = embeddings @ embeddings.T
+    ids = cases["Case ID"].tolist()
+    titles = cases["Case Title"].tolist()
+    _groups = cases["Group"].tolist()
+    pairs = []
+    for i in range(len(ids)):
+        for j in range(i + 1, len(ids)):
+            pairs.append({"Case A": ids[i], "Case B": ids[j], "Title A": titles[i], "Title B": titles[j],
+                         "Similarity": float(sim_matrix[i, j]), "Status A": _groups[i], "Status B": _groups[j],
+                         "Different status": _groups[i] != _groups[j]})
+    sim_pairs = pd.DataFrame(pairs).sort_values(["Similarity", "Case A", "Case B"], ascending=[False, True, True]).reset_index(drop=True)
+    return sim_pairs, sim_matrix
+
+
+@app.cell
+def _(mo, sim_pairs):
+    min_sim = mo.ui.slider(start=0, stop=1, step=0.01, value=0.5, label="Minimum cosine similarity", show_value=True)
+    status_filter = mo.ui.dropdown(options=["All pairs", "Different status", "Same status"], value="All pairs", label="Filter by status")
+    mo.vstack([mo.md(f"### Most semantically similar case pairs ({len(sim_pairs):,} unordered pairs total)"), mo.hstack([min_sim, status_filter])])
+    return min_sim, status_filter
+
+
+@app.cell
+def _(min_sim, mo, sim_pairs, status_filter):
+    _p = sim_pairs[sim_pairs.Similarity.ge(min_sim.value)]
+    mask = {"All pairs": _p.Similarity.ge(0), "Different status": _p["Different status"], "Same status": ~_p["Different status"]}
+    _p = _p[mask[status_filter.value]]
+    mo.vstack([mo.md(f"**{len(_p):,} pairs** meet the selected conditions."),
+               mo.ui.table(_p[["Case A", "Title A", "Case B", "Title B", "Similarity", "Status A", "Status B", "Different status"]].round(3), selection=None, page_size=8)])
+    return
+
+
 @app.cell
 def _():
     return
